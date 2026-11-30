@@ -169,6 +169,7 @@ def build_readme() -> str:
 
     # Table of Contents
     out.extend(["## Contents", ""])
+    out.append("- [Index by Discipline & Year](#sec-cross-index)")
     for idx, sec in enumerate(sections, start=1):
         heading = f"{idx}. {sec['title']}"
         anchor = f"sec-{sec['id']}"
@@ -178,33 +179,7 @@ def build_readme() -> str:
             sub_count = sum(1 for x in section_entries[sec["id"]] if x.get("subsection") == sub["id"])
             sub_anchor = f"sec-{sec['id']}-{sub['id']}"
             out.append(f"  - [{sub['title']}](#{sub_anchor}) ({sub_count})")
-    out.append("- [Index by Discipline & Year](#sec-cross-index)")
     out.append("")
-
-    # Main sections
-    for idx, sec in enumerate(sections, start=1):
-        heading = f"{idx}. {sec['title']}"
-        out.extend(["---", "", f'<a id="sec-{sec["id"]}"></a>', f"## {heading}", "", sec["description"], ""])
-        entries = section_entries[sec["id"]]
-        subsections = sec.get("subsections", [])
-
-        if subsections:
-            for sub in subsections:
-                sub_entries = [x for x in entries if x.get("subsection") == sub["id"]]
-                if not sub_entries:
-                    continue
-                out.extend([f'<a id="sec-{sec["id"]}-{sub["id"]}"></a>', f"### {sub['title']}", ""])
-                if sec["layout"] == "platform":
-                    out.extend(render_platform_table(sub_entries))
-                else:
-                    out.extend(render_standard_table(sub_entries))
-                out.append("")
-        else:
-            if sec["layout"] == "platform":
-                out.extend(render_platform_table(entries))
-            else:
-                out.extend(render_standard_table(entries))
-            out.append("")
 
     # Cross-index by Social Science Domain & Year
     out.extend(
@@ -251,6 +226,31 @@ def build_readme() -> str:
         out.append("")
     out.append("</details>")
     out.append("")
+
+    # Main sections
+    for idx, sec in enumerate(sections, start=1):
+        heading = f"{idx}. {sec['title']}"
+        out.extend(["---", "", f'<a id="sec-{sec["id"]}"></a>', f"## {heading}", "", sec["description"], ""])
+        entries = section_entries[sec["id"]]
+        subsections = sec.get("subsections", [])
+
+        if subsections:
+            for sub in subsections:
+                sub_entries = [x for x in entries if x.get("subsection") == sub["id"]]
+                if not sub_entries:
+                    continue
+                out.extend([f'<a id="sec-{sec["id"]}-{sub["id"]}"></a>', f"### {sub['title']}", ""])
+                if sec["layout"] == "platform":
+                    out.extend(render_platform_table(sub_entries))
+                else:
+                    out.extend(render_standard_table(sub_entries))
+                out.append("")
+        else:
+            if sec["layout"] == "platform":
+                out.extend(render_platform_table(entries))
+            else:
+                out.extend(render_standard_table(entries))
+            out.append("")
 
     return "\n".join(out)
 

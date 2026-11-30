@@ -1,7 +1,7 @@
 repo:
   name: "Awesome-AI-Social-Simulation"
   title: "Awesome AI Social Simulation"
-  subtitle: "A curated, high-signal collection of Human-Like Foundation Models, Multi-Agent Social Simulation Engines, Social Science Applications, Evaluation Benchmarks, and Reliability Diagnostics."
+  subtitle: "A curated list of papers, open models, platforms, and benchmarks on AI social simulation."
   github_slug: "zheng977/Awesome-AI-Social-Simulation"
 
 social_science_domains:
@@ -17,15 +17,15 @@ sections:
   - id: "surveys"
     file: "surveys.yaml"
     title: "Surveys & Perspectives"
-    emoji: "🧭"
-    description: "Foundational surveys, position papers, and methodological frameworks bridging LLMs, Agent-Based Modeling (ABM), and computational social science."
+    emoji: ""
+    description: "Surveys, position papers, and methodological papers on LLMs, agent-based modeling (ABM), and computational social science."
     layout: "standard"
 
   - id: "models"
     file: "models.yaml"
     title: "Human-Like Foundation Models & Agent Modeling"
-    emoji: "🤖"
-    description: "Moving beyond prompt-only roleplay: open behavioral foundation models, midtraining corpora, behavioral RL, and grounded persona architectures designed to close the behavioral Sim2Real gap."
+    emoji: ""
+    description: "Open behavioral foundation models, training corpora, behavioral RL, and persona grounding methods."
     layout: "standard"
     subsections:
       - id: "behavioral-foundation-models"
@@ -36,8 +36,8 @@ sections:
   - id: "platforms"
     file: "platforms.yaml"
     title: "Multi-Agent Simulation Platforms & Engines"
-    emoji: "🌍"
-    description: "High-engineering-quality, open-source multi-agent simulation engines and research environments spanning small-group sandboxes to society-scale systems."
+    emoji: ""
+    description: "Open-source multi-agent simulation engines and sandboxes, from small-group environments to society-scale systems."
     layout: "platform"
     subsections:
       - id: "large-scale-engines"
@@ -48,8 +48,8 @@ sections:
   - id: "social-science"
     file: "social_science.yaml"
     title: "Social Science Domains"
-    emoji: "🏛️"
-    description: "Representative domain simulations grounded in real social science theories, experimental protocols, or empirical human data."
+    emoji: ""
+    description: "Domain simulations grounded in social science theories, experimental protocols, or empirical human data."
     layout: "standard"
     subsections:
       - id: "sociology"
@@ -66,8 +66,8 @@ sections:
   - id: "benchmarks"
     file: "benchmarks.yaml"
     title: "Evaluation & Benchmarks"
-    emoji: "📏"
-    description: "Standardized benchmarks and human-grounded corpora evaluating individual behavioral realism, population distributional alignment, social intelligence, and emergent multi-agent dynamics."
+    emoji: ""
+    description: "Benchmarks and human-grounded datasets for individual realism, population alignment, social cognition, and collective dynamics."
     layout: "standard"
     subsections:
       - id: "individual-realism"
@@ -82,8 +82,8 @@ sections:
   - id: "findings"
     file: "findings.yaml"
     title: "Reliability, Biases & Failure Modes"
-    emoji: "⚠️"
-    description: "Empirical diagnostics revealing when and why LLM human simulations break down—post-training alignment tax, consensus collapse, identity flattening, causal drift, and multi-agent fragility."
+    emoji: ""
+    description: "Studies on when and why LLM social simulations fail, including post-training alignment tax, mode collapse, demographic bias, and robustness issues."
     layout: "standard"
     subsections:
       - id: "alignment-tax-sim2real"

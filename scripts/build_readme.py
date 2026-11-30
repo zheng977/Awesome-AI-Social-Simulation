@@ -158,51 +158,32 @@ def build_readme() -> str:
     # Header
     out.extend(
         [
-            "<!-- AUTO-GENERATED FILE: Edit data/*.yaml and run `python3 scripts/build_readme.py` -->",
-            '<div align="center">',
-            f"  <h1>{repo['title']}</h1>",
-            f"  <p><strong>{repo['subtitle']}</strong></p>",
-            "  <p>",
-            '    <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"/></a>',
-            f'    <img src="https://img.shields.io/badge/Curated%20Works-{total_count}-2ea44f?style=flat-square" alt="Curated Works"/>',
-            '    <img src="https://img.shields.io/badge/Focus-Human--Like%20%26%20Multi--Agent%20Simulation-0969da?style=flat-square" alt="Focus"/>',
-            '    <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square" alt="PRs Welcome"/></a>',
-            "  </p>",
-            "</div>",
+            f"# {repo['title']} [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
             "",
-            "---",
+            f"{repo['subtitle']} ({total_count} entries.)",
             "",
-            "## Scope & Curation Standards",
-            "",
-            "This repository tracks **high-signal, rigorously grounded works** across the full stack of **AI Social Simulation**:",
-            "- **Human-Like Foundation Models & Training**: Open behavioral foundation models, midtraining corpora, behavioral RL, and persona grounding methods that move beyond assistant-style prompting.",
-            "- **Multi-Agent Simulation Platforms**: High-engineering-quality open-source engines and sandboxes spanning small-group social experiments to society-scale populations.",
-            "- **Social Science Domains**: Empirical applications across **Sociology**, **Economics**, **Psychology**, **Political Science & Law**, and **Education, Healthcare & User Behavior**.",
-            "- **Evaluation & Reliability Diagnostics**: Benchmarks for individual realism, population distributional alignment, social intelligence, emergent dynamics, and critical failure-mode audits.",
-            "",
-            "> **Quality over Quantity**: Every entry satisfies at least one of: (1) validated against real human data, behavioral experiments, or established social science phenomena; (2) reproducible open-source models, corpora, or simulation engines; or (3) landmark methodological breakthroughs or failure-mode diagnostics.",
+            "This list covers behavioral foundation models, multi-agent simulation engines, applications across social science disciplines (sociology, economics, psychology, political science, education, and healthcare), evaluation benchmarks, and studies on reliability and failure modes.",
             "",
         ]
     )
 
     # Table of Contents
-    out.extend(["## Table of Contents", ""])
+    out.extend(["## Contents", ""])
     for idx, sec in enumerate(sections, start=1):
         heading = f"{idx}. {sec['title']}"
         anchor = f"sec-{sec['id']}"
         count = len(section_entries[sec["id"]])
-        out.append(f"- [{sec['emoji']} {heading}](#{anchor}) ({count})")
+        out.append(f"- [{heading}](#{anchor}) ({count})")
         for sub in sec.get("subsections", []):
             sub_count = sum(1 for x in section_entries[sec["id"]] if x.get("subsection") == sub["id"])
             sub_anchor = f"sec-{sec['id']}-{sub['id']}"
             out.append(f"  - [{sub['title']}](#{sub_anchor}) ({sub_count})")
-    out.append("- [🗂️ Quick Index by Social Science Discipline & Year](#sec-cross-index)")
-    out.append("- [🤝 Contributing & Maintenance](#sec-contributing)")
+    out.append("- [Index by Discipline & Year](#sec-cross-index)")
     out.append("")
 
     # Main sections
     for idx, sec in enumerate(sections, start=1):
-        heading = f"{sec['emoji']} {idx}. {sec['title']}"
+        heading = f"{idx}. {sec['title']}"
         out.extend(["---", "", f'<a id="sec-{sec["id"]}"></a>', f"## {heading}", "", sec["description"], ""])
         entries = section_entries[sec["id"]]
         subsections = sec.get("subsections", [])
@@ -231,9 +212,7 @@ def build_readme() -> str:
             "---",
             "",
             '<a id="sec-cross-index"></a>',
-            "## 🗂️ Quick Index by Social Science Discipline & Year",
-            "",
-            "Use the collapsible indexes below to browse all curated works across sections by discipline or publication year.",
+            "## Index by Discipline & Year",
             "",
         ]
     )
@@ -246,7 +225,7 @@ def build_readme() -> str:
         by_year[int(item["year"])].append(item)
 
     out.append("<details>")
-    out.append("<summary><strong>Browse by Social Science Discipline</strong></summary>")
+    out.append("<summary>By Discipline</summary>")
     out.append("")
     for dom in taxonomy["social_science_domains"]:
         items = sort_entries(by_domain[dom])
@@ -255,44 +234,23 @@ def build_readme() -> str:
         out.append(f"#### {dom} ({len(items)})")
         for it in items:
             link = it.get("paper") or it.get("code") or it.get("project")
-            out.append(f"- `{it['date']}` **[{it['title']}]({link})** — {it['venue']}")
+            out.append(f"- `{it['date']}` [{it['title']}]({link}) ({it['venue']})")
         out.append("")
     out.append("</details>")
     out.append("")
 
     out.append("<details>")
-    out.append("<summary><strong>Browse by Year</strong></summary>")
+    out.append("<summary>By Year</summary>")
     out.append("")
     for yr in sorted(by_year.keys(), reverse=True):
         items = sort_entries(by_year[yr])
         out.append(f"#### {yr} ({len(items)})")
         for it in items:
             link = it.get("paper") or it.get("code") or it.get("project")
-            out.append(f"- `{it['date']}` **[{it['title']}]({link})** — {it['venue']}")
+            out.append(f"- `{it['date']}` [{it['title']}]({link}) ({it['venue']})")
         out.append("")
     out.append("</details>")
     out.append("")
-
-    # Contributing & Maintenance
-    out.extend(
-        [
-            "---",
-            "",
-            '<a id="sec-contributing"></a>',
-            "## 🤝 Contributing & Maintenance",
-            "",
-            "This list is **data-driven**: do not hand-edit the tables in `README.md`.",
-            "",
-            "1. Add or update an entry in the appropriate `data/*.yaml` file (see [CONTRIBUTING.md](CONTRIBUTING.md) for the schema and quality bar).",
-            "2. Run the validator and README generator:",
-            "   ```bash",
-            "   python3 scripts/validate.py",
-            "   python3 scripts/build_readme.py",
-            "   ```",
-            "3. Open a Pull Request!",
-            "",
-        ]
-    )
 
     return "\n".join(out)
 

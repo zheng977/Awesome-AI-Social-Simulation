@@ -1,0 +1,433 @@
+- id: "s2-mas-2026"
+  title: "S²-MAS: A Society-Scale Multi-Agent Simulation Framework with a 500-Million-Persona Resource"
+  authors: "Yang Li, Yike Wang, Di Wan, Ye Luo et al."
+  venue: "arXiv"
+  year: 2026
+  date: "2026-10"
+  subsection: "large-scale-engines"
+  scale: "12M–500M personas"
+  environment: "Household Economy & Financial Ledger"
+  takeaway: "Pairs a 500M synthetic household persona resource with learned YN decision policies (322M–9B) and explicit financial accounting, simulating 12M households and 288M monthly ledger states."
+  domains: ["Economics", "Sociology"]
+  tags: ["Society-Scale", "Household Economy"]
+  paper: "https://arxiv.org/abs/2610.27746"
+  code: "https://github.com/KataDavidXD/s2-mas"
+  github_repo: "KataDavidXD/s2-mas"
+
+- id: "shachi-2026"
+  title: "Shachi: A Modular, Controllable Framework for LLM-Based Agent-Based Modeling of Emergent Collective Behavior"
+  authors: "So Kuroki, Yingtao Tian, Kou Misaki, Takashi Ikegami, Takuya Akiba, Yujin Tang (Sakana AI)"
+  venue: "ALIFE'26"
+  year: 2026
+  date: "2026-08"
+  subsection: "interactive-sandboxes"
+  scale: "10–1K agents"
+  environment: "Modular Multi-Environment ABM"
+  takeaway: "Decomposes LLM-ABM agents into independently controllable Configuration, Memory, and Tool modules across a 10-task benchmark, tracing cross-environment memory transfer and reproducing directional market dynamics under a U.S. tariff shock."
+  domains: ["Sociology", "Economics", "General"]
+  tags: ["Framework", "Modular ABM", "Emergence"]
+  paper: "https://arxiv.org/abs/2509.21862"
+  code: "https://github.com/SakanaAI/shachi"
+  github_repo: "SakanaAI/shachi"
+
+- id: "agentsociety2-2026"
+  title: "AgentSociety 2: An Integrated Research Environment for Executable Social Science"
+  authors: "Jinghua Piao, Yong Li et al. (Tsinghua FIB Lab)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-07"
+  subsection: "large-scale-engines"
+  scale: "10K+ agents"
+  environment: "Urban / Social / Policy IRE"
+  takeaway: "Evolves AgentSociety (arXiv:2502.08691) into an LLM-native executable social science platform uniting AI Social Scientists for experiment orchestration with asynchronous Silicon Participants."
+  domains: ["Sociology", "Economics", "Politics"]
+  tags: ["Platform", "Executable CSS", "Large-Scale"]
+  paper: "https://arxiv.org/abs/2607.11895"
+  code: "https://github.com/tsinghua-fib-lab/AgentSociety"
+  project: "https://agentsociety2.readthedocs.io/"
+  github_repo: "tsinghua-fib-lab/AgentSociety"
+
+- id: "aivilization-2026"
+  title: "AIvilization v0: Toward Large-Scale Artificial Social Simulation with a Unified Agent Architecture"
+  authors: "Wenkai Fan, Shurui Zhang, Xiaolong Wang, Kani Chen et al. (HKUST / Bauhinia AI)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-02"
+  subsection: "large-scale-engines"
+  scale: "10K+ agents"
+  environment: "Deployed Resource-Constrained Society"
+  takeaway: "Publicly deployed artificial society coupling a resource-constrained sandbox economy with hierarchical branch-thinking, social-cognitive identity evolution, and dual-process memory consolidation."
+  domains: ["Sociology", "Economics"]
+  tags: ["Artificial Society", "Long-Horizon"]
+  paper: "https://arxiv.org/abs/2602.10429"
+  project: "https://aivilization.ai"
+
+- id: "simworld-2025"
+  title: "SimWorld: An Open-ended Realistic Simulator for Autonomous Agents in Physical and Social Worlds"
+  authors: "Jiawei Ren, Yan Zhuang, Xiaokang Ye, Lingjun Mao, Tianmin Shu, Zhiting Hu, Lianhui Qin et al."
+  venue: "arXiv"
+  year: 2025
+  date: "2025-12"
+  subsection: "interactive-sandboxes"
+  scale: "10–100+ agents"
+  environment: "3D Urban Sandbox (Unreal Engine 5)"
+  takeaway: "Unreal Engine 5 open-ended world simulator combining procedural language-driven city generation, realistic physics, and multimodal open-vocabulary interfaces for long-horizon multi-agent cooperation and competition."
+  domains: ["Sociology", "Economics", "General"]
+  tags: ["3D Sandbox", "Embodied", "Multimodal"]
+  paper: "https://arxiv.org/abs/2512.01078"
+  code: "https://github.com/SimWorld-AI/SimWorld"
+  project: "https://simworld.org/"
+  github_repo: "SimWorld-AI/SimWorld"
+
+- id: "tinytroupe-2025"
+  title: "TinyTroupe: An LLM-Powered Multiagent Persona Simulation Toolkit"
+  authors: "Paulo Salem et al. (Microsoft Research)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-07"
+  subsection: "interactive-sandboxes"
+  scale: "10–1K agents"
+  environment: "Focus Groups / Org / Market"
+  takeaway: "Production-grade Python library for persona-grounded multi-agent simulations with rich demographic/personality specs, environmental interventions, and audience/product testing workflows."
+  domains: ["Org & Edu", "Economics"]
+  tags: ["Toolkit", "Persona Simulation"]
+  paper: "https://arxiv.org/abs/2507.09788"
+  code: "https://github.com/microsoft/TinyTroupe"
+  github_repo: "microsoft/TinyTroupe"
+
+- id: "yulan-onesim-2025"
+  title: "YuLan-OneSim: Towards the Next Generation of Social Simulator with Large Language Models"
+  authors: "Lei Wang et al. (RUC GSAI)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-05"
+  subsection: "large-scale-engines"
+  scale: "1K–100K agents"
+  environment: "Multi-Domain Social Sandbox (50+ scenarios)"
+  takeaway: "End-to-end social simulator featuring automated scenario synthesis, code-driven environment execution, evolvable agent feedback, and an AI social scientist assistant across 50+ social domains."
+  domains: ["Sociology", "Economics", "Politics"]
+  tags: ["Platform", "Auto-Scenario", "Open-Source"]
+  paper: "https://arxiv.org/abs/2505.07581"
+  code: "https://github.com/RUC-GSAI/YuLan-OneSim"
+  github_repo: "RUC-GSAI/YuLan-OneSim"
+
+- id: "mesa-llm-2025"
+  title: "Mesa-LLM: LLM-Powered Agent Extension for the Mesa ABM Framework"
+  authors: "Project Mesa Contributors"
+  venue: "Open-Source"
+  year: 2025
+  date: "2025-05"
+  subsection: "interactive-sandboxes"
+  scale: "10–10K agents"
+  environment: "Modular Python ABM (Grid / Network)"
+  takeaway: "Official extension to Python's flagship Mesa ABM framework enabling pluggable LLM reasoning, memory, and inter-agent communication modules inside classical spatial and network ABMs."
+  domains: ["Sociology", "Economics", "General"]
+  tags: ["ABM", "Open-Source", "Modular"]
+  code: "https://github.com/mesa/mesa-llm"
+  github_repo: "mesa/mesa-llm"
+
+- id: "socioverse-2025"
+  title: "SocioVerse: A World Model for Social Simulation Powered by LLM Agents and A Pool of 10 Million Real-World Users"
+  authors: "Xinnong Zhang, Jiayu Lin, Xinyi Mou, Xuanjing Huang, Jiebo Luo, Zhongyu Wei et al. (Fudan / SII)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-04"
+  subsection: "large-scale-engines"
+  scale: "10M user pool"
+  environment: "Real-User Grounded Social World Model"
+  takeaway: "Grounds large-scale multi-agent simulations across politics, news, and economics in a pool of 10 million real user profiles with four alignment modules to evaluate population-level representativeness and dynamics."
+  domains: ["Sociology", "Politics", "Economics"]
+  tags: ["World Model", "Population Simulation", "Real Users"]
+  paper: "https://arxiv.org/abs/2504.10157"
+  code: "https://github.com/FudanDISC/SocioVerse"
+  data: "https://huggingface.co/datasets/Lishi0905/SocioVerse"
+  github_repo: "FudanDISC/SocioVerse"
+
+- id: "simspark-2025"
+  title: "SimSpark: Interactive Simulation of Social Media Behaviors"
+  authors: "Ziyue Lin, Yi Shan, Lin Gao, Xinghua Jia, Siming Chen (Fudan University)"
+  venue: "CSCW'25"
+  year: 2025
+  date: "2025-04"
+  subsection: "interactive-sandboxes"
+  scale: "10–100 agents"
+  environment: "Interactive Visual Social Media"
+  takeaway: "Interactive visual analytics and LLM-agent simulation system enabling researchers to configure personas, monitor evolving social media behaviors in real time, and intervene dynamically in simulated discussions."
+  domains: ["Sociology"]
+  tags: ["Visual Analytics", "Social Media", "Interactive"]
+  paper: "https://arxiv.org/abs/2506.14476"
+
+- id: "plurals-2025"
+  title: "Plurals: A System for Guiding LLMs Via Simulated Social Ensembles"
+  authors: "Joshua Ashkinaze, Emily Fry, Narendra Edara, Eric Gilbert, Ceren Budak (University of Michigan)"
+  venue: "CHI'25 Honorable Mention"
+  year: 2025
+  date: "2025-04"
+  subsection: "interactive-sandboxes"
+  scale: "2–100 agents"
+  environment: "Deliberative Social Ensembles"
+  takeaway: "End-to-end Python library for customizable simulated social ensembles integrating ANES nationally representative personas, deliberative democracy templates, and moderator aggregation; simulated focus groups beat zero-shot outputs in 75% of randomized trials."
+  domains: ["Politics", "Sociology"]
+  tags: ["Toolkit", "Deliberation", "Pluralistic Alignment"]
+  paper: "https://arxiv.org/abs/2409.17213"
+  code: "https://github.com/josh-ashkinaze/plurals"
+  github_repo: "josh-ashkinaze/plurals"
+
+- id: "gensim-2025"
+  title: "GenSim: A General Social Simulation Platform with Large Language Model based Agents"
+  authors: "Jiakai Tang, Heyang Gao, Xuchen Pan, Lei Wang, Xu Chen, Ji-Rong Wen et al. (RUC / Alibaba)"
+  venue: "NAACL'25 Demo"
+  year: 2025
+  date: "2025-04"
+  subsection: "large-scale-engines"
+  scale: "Up to 100K agents"
+  environment: "General Programmable Social Simulator"
+  takeaway: "General-purpose social simulation platform scaling to 100,000 LLM-based agents with reusable scenario abstractions and automated error-correction mechanisms to maintain long-horizon simulation stability."
+  domains: ["Sociology", "Economics", "General"]
+  tags: ["Platform", "100K-Scale", "Error Correction"]
+  paper: "https://arxiv.org/abs/2410.04360"
+  code: "https://github.com/TangJiakai/GenSim"
+  github_repo: "TangJiakai/GenSim"
+
+- id: "project-sid-2024"
+  title: "Project Sid: Many-Agent Simulations Toward AI Civilization"
+  authors: "Altera.AL (Andrew Ahn, Robert Yang et al.)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-11"
+  subsection: "interactive-sandboxes"
+  scale: "10–1K agents"
+  environment: "Embodied Sandbox (Minecraft)"
+  takeaway: "Introduces the PIANO concurrent cognitive architecture for hundreds of autonomous agents living in Minecraft, exhibiting emergent role specialization, market taxation, governance voting, and cultural transmission."
+  domains: ["Sociology", "Economics", "Politics"]
+  tags: ["Embodied Sandbox", "Civilization"]
+  paper: "https://arxiv.org/abs/2411.00114"
+  code: "https://github.com/altera-al/project-sid"
+  github_repo: "altera-al/project-sid"
+
+- id: "oasis-2024"
+  title: "OASIS: Open Agent Social Interaction Simulations with One Million Agents"
+  authors: "Ziyi Yang, Zaibin Zhang, Zirui Zheng et al. (CAMEL-AI / Shanghai AI Lab)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-11"
+  subsection: "large-scale-engines"
+  scale: "Up to 1M agents"
+  environment: "Social Media (X / Reddit)"
+  takeaway: "High-concurrency social media simulator featuring interest- and hot-score-based recommendation systems, reproducing real-world information propagation, group polarization, and herd effects at million-agent scale."
+  domains: ["Sociology"]
+  tags: ["Platform", "Social Media", "Million-Scale"]
+  paper: "https://arxiv.org/abs/2411.11581"
+  code: "https://github.com/camel-ai/oasis"
+  github_repo: "camel-ai/oasis"
+
+- id: "opencity-2024"
+  title: "OpenCity: A Scalable Platform to Simulate Urban Activities with Massive LLM Agents"
+  authors: "Yuwei Yan, Qingbin Zeng, Zhiheng Zheng, Jie Feng, Fengli Xu, Yong Li et al. (Tsinghua University)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-10"
+  subsection: "large-scale-engines"
+  scale: "10K+ agents"
+  environment: "Urban Mobility & Activity Simulator"
+  takeaway: "Combines an IO-multiplexed LLM request scheduler with group-and-distill prompt optimization for a 600x speedup, simulating 10,000 urban agents' daily activities benchmarked against real data across six global cities."
+  domains: ["Sociology", "Economics"]
+  tags: ["Urban Simulation", "Scalability", "Benchmark"]
+  paper: "https://arxiv.org/abs/2410.21286"
+  code: "https://github.com/tsinghua-fib-lab/OpenCity"
+  github_repo: "tsinghua-fib-lab/OpenCity"
+
+- id: "agenttorch-2024"
+  title: "AgentTorch: On the Limits of Agency in Agent-Based Models"
+  authors: "Ayush Chopra, Ramesh Raskar et al. (MIT)"
+  venue: "AAMAS'25"
+  year: 2025
+  date: "2024-09"
+  subsection: "large-scale-engines"
+  scale: "8.4M+ agents"
+  environment: "Differentiable Population ABM"
+  takeaway: "Combines vectorized, differentiable ABMs with 'LLM archetypes' to scale calibrated simulations to 8.4M NYC residents, quantifying the expressiveness-vs-scale trade-off during COVID-19."
+  domains: ["Economics", "Sociology", "Politics"]
+  tags: ["Differentiable ABM", "Archetypes", "Million-Scale"]
+  paper: "https://arxiv.org/abs/2409.10568"
+  code: "https://github.com/AgentTorch/AgentTorch"
+  github_repo: "AgentTorch/AgentTorch"
+
+- id: "ysocial-2024"
+  title: "Y Social: an LLM-powered Social Media Digital Twin"
+  authors: "Giulio Rossetti, Massimo Stella, Rémy Cazabet, Katherine Abramski, Erica Cau et al."
+  venue: "arXiv"
+  year: 2024
+  date: "2024-08"
+  subsection: "large-scale-engines"
+  scale: "100–10K agents"
+  environment: "Social Media Digital Twin (X / Reddit)"
+  takeaway: "Client-server digital twin replicating microblogging and forum ecosystems with customizable LLM agents, news feeds, and algorithmic recommendation policies for controlled computational social science experiments."
+  domains: ["Sociology", "Politics"]
+  tags: ["Digital Twin", "Social Media", "Platform"]
+  paper: "https://arxiv.org/abs/2408.00818"
+  code: "https://github.com/YSocialTwin/YSocial"
+  project: "https://y-not.social/"
+  github_repo: "YSocialTwin/YSocial"
+
+- id: "agent4rec-2024"
+  title: "On Generative Agents in Recommendation"
+  authors: "An Zhang, Yuxin Chen, Leheng Sheng, Xiang Wang, Tat-Seng Chua (NUS / USTC)"
+  venue: "SIGIR'24"
+  year: 2024
+  date: "2024-07"
+  subsection: "interactive-sandboxes"
+  scale: "1K agents"
+  environment: "Recommender System Sandbox"
+  takeaway: "Introduces Agent4Rec, a movie-recommendation simulator initializing 1,000 generative user agents with factual and emotional memories from MovieLens to evaluate preference alignment, filter bubbles, and causal feedback loops."
+  domains: ["Sociology", "Economics"]
+  tags: ["Recommender Simulator", "User Behavior", "Filter Bubbles"]
+  paper: "https://arxiv.org/abs/2310.10108"
+  code: "https://github.com/LehengTHU/Agent4Rec"
+  github_repo: "LehengTHU/Agent4Rec"
+
+- id: "agentverse-2024"
+  title: "AgentVerse: Facilitating Multi-Agent Collaboration and Exploring Emergent Behaviors"
+  authors: "Weize Chen, Yusheng Su, Jingwei Zuo, Cheng Yang, Zhiyuan Liu, Maosong Sun et al. (Tsinghua NLP)"
+  venue: "ICLR'24"
+  year: 2024
+  date: "2024-05"
+  subsection: "interactive-sandboxes"
+  scale: "2–100 agents"
+  environment: "Task & Social Simulation Framework"
+  takeaway: "Modular multi-agent collaboration and simulation framework supporting dynamic expert recruitment and social environments (e.g., Prisoner's Dilemma, classrooms), documenting emergent volunteer, conformity, and destructive behaviors."
+  domains: ["General", "Sociology", "Org & Edu"]
+  tags: ["Framework", "Collaboration", "Emergent Behavior"]
+  paper: "https://arxiv.org/abs/2308.10848"
+  code: "https://github.com/OpenBMB/AgentVerse"
+  github_repo: "OpenBMB/AgentVerse"
+
+- id: "agentscope-2024"
+  title: "AgentScope: A Flexible yet Robust Multi-Agent Platform"
+  authors: "Dawei Gao, Zitao Li, Xuchen Pan et al. (Alibaba)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-02"
+  subsection: "large-scale-engines"
+  scale: "Distributed / 10K+"
+  environment: "General Multi-Agent Runtime"
+  takeaway: "Message-exchange-centric multi-agent platform with built-in fault tolerance, actor-based distributed execution, and visualization tooling widely adopted for large-scale multi-agent workflows and simulations."
+  domains: ["General"]
+  tags: ["Framework", "Distributed"]
+  paper: "https://arxiv.org/abs/2402.14034"
+  code: "https://github.com/agentscope-ai/agentscope"
+  github_repo: "agentscope-ai/agentscope"
+
+- id: "edsl-expectedparrot-2024"
+  title: "EDSL (Expected Parrot): Open-Source Toolkit for AI-Powered Surveys and Social Experiments"
+  authors: "John J. Horton, Expected Parrot Team"
+  venue: "Open-Source"
+  year: 2024
+  date: "2024-01"
+  subsection: "interactive-sandboxes"
+  scale: "10–100K synthetic respondents"
+  environment: "Survey & Experimental Social Science"
+  takeaway: "Widely used Python framework for designing, running, and analyzing large-scale LLM-simulated surveys, conjoint experiments, and multi-model social science studies."
+  domains: ["Economics", "Politics", "Sociology"]
+  tags: ["Survey Toolkit", "Open-Source"]
+  code: "https://github.com/expectedparrot/edsl"
+  project: "https://docs.expectedparrot.com"
+  github_repo: "expectedparrot/edsl"
+
+- id: "humanoid-agents-2023"
+  title: "Humanoid Agents: Platform for Simulating Human-like Generative Agents"
+  authors: "Zhilin Wang, Yu Ying Chiu, Yu Cheung Chiu (University of Washington)"
+  venue: "EMNLP'23 Demo"
+  year: 2023
+  date: "2023-12"
+  subsection: "interactive-sandboxes"
+  scale: "2–25 agents"
+  environment: "2D Unity WebGL Town Sandbox"
+  takeaway: "Extends Generative Agents with System 1 psychological states—basic needs (hunger, health, energy), emotions, and relationship closeness—paired with a Unity WebGL visualizer and interactive time-series analytics dashboard."
+  domains: ["Psychology", "Sociology"]
+  tags: ["Sandbox", "System 1 States", "Visualization"]
+  paper: "https://arxiv.org/abs/2310.05418"
+  code: "https://github.com/HumanoidAgents/HumanoidAgents"
+  project: "https://www.humanoidagents.com/"
+  github_repo: "HumanoidAgents/HumanoidAgents"
+
+- id: "concordia-2023"
+  title: "Concordia: Generative Agent-Based Modeling with Actions Grounded in Physical, Social, or Digital Space"
+  authors: "Alexander Sasha Vezhnevets, John P. Agapiou, Joel Z. Leibo et al. (Google DeepMind)"
+  venue: "arXiv"
+  year: 2023
+  date: "2023-12"
+  subsection: "interactive-sandboxes"
+  scale: "2–100 agents"
+  environment: "Game-Master Grounded Worlds"
+  takeaway: "Pioneers the tabletop-RPG-inspired Game Master (GM) architecture where an LLM referee grounds natural-language agent actions into consistent physical, social, or digital state transitions."
+  domains: ["Sociology", "Economics", "Psychology"]
+  tags: ["Framework", "Game Master", "GABM"]
+  paper: "https://arxiv.org/abs/2312.03664"
+  code: "https://github.com/google-deepmind/concordia"
+  github_repo: "google-deepmind/concordia"
+
+- id: "sotopia-2024"
+  title: "SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents"
+  authors: "Xuhui Zhou, Hao Zhu, Leena Mathur, Maarten Sap et al. (CMU)"
+  venue: "ICLR'24 Spotlight"
+  year: 2024
+  date: "2023-10"
+  subsection: "interactive-sandboxes"
+  scale: "2–N agents"
+  environment: "Open-Ended Social Roleplay"
+  takeaway: "Open-ended interactive social simulation environment and seven-dimensional rubric (Sotopia-Eval) covering 450 cooperative, competitive, and mixed-motive scenarios; a core pillar of SOUL."
+  domains: ["Sociology", "Psychology"]
+  tags: ["Environment", "Benchmark", "Social Intelligence"]
+  paper: "https://arxiv.org/abs/2310.11667"
+  code: "https://github.com/sotopia-lab/sotopia"
+  data: "https://huggingface.co/datasets/cmu-lti/sotopia"
+  github_repo: "sotopia-lab/sotopia"
+
+- id: "recagent-2023"
+  title: "User Behavior Simulation with Large Language Model based Agents"
+  authors: "Lei Wang, Jingsen Zhang, Hao Yang, Xu Chen, Wayne Xin Zhao, Ji-Rong Wen et al. (Renmin University)"
+  venue: "arXiv"
+  year: 2023
+  date: "2023-06"
+  subsection: "interactive-sandboxes"
+  scale: "10–1K agents"
+  environment: "Recommendation & Social Sandbox"
+  takeaway: "Introduces RecAgent, an extensible user-behavior simulation sandbox combining hierarchical memory, social broadcasting, and human-in-the-loop intervention to study information cocoons and user conformity."
+  domains: ["Sociology", "Economics"]
+  tags: ["Recommender Simulator", "User Simulation", "Sandbox"]
+  paper: "https://arxiv.org/abs/2306.02552"
+  code: "https://github.com/RUC-GSAI/YuLan-Rec"
+  github_repo: "RUC-GSAI/YuLan-Rec"
+
+- id: "generative-agents-2023"
+  title: "Generative Agents: Interactive Simulacra of Human Behavior"
+  authors: "Joon Sung Park, Joseph C. O'Brien, Carrie J. Cai, Michael S. Bernstein et al. (Stanford / Google)"
+  venue: "UIST'23 Best Paper"
+  year: 2023
+  date: "2023-04"
+  subsection: "interactive-sandboxes"
+  scale: "25 agents"
+  environment: "2D Town Sandbox (Smallville)"
+  takeaway: "Landmark architecture combining a memory stream, reflection hierarchy, and planning module in a Sims-like town, sparking the modern wave of LLM-driven human behavior simulation."
+  domains: ["Sociology", "Psychology"]
+  tags: ["Sandbox", "Memory & Reflection"]
+  paper: "https://arxiv.org/abs/2304.03442"
+  code: "https://github.com/joonspk-research/generative_agents"
+  github_repo: "joonspk-research/generative_agents"
+
+- id: "camel-2023"
+  title: "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society"
+  authors: "Guohao Li, Hasan Abed Al Kader Hammoud, Hani Itani, Dmitrii Khizbullin, Bernard Ghanem (KAUST)"
+  venue: "NeurIPS'23"
+  year: 2023
+  date: "2023-03"
+  subsection: "interactive-sandboxes"
+  scale: "2–1M agents"
+  environment: "Role-Playing Multi-Agent Framework"
+  takeaway: "Introduces inception-prompted role-playing for autonomous multi-agent cooperation and conversational dataset generation, founding the widely adopted CAMEL-AI open-source multi-agent ecosystem."
+  domains: ["General"]
+  tags: ["Framework", "Role-Playing", "Communicative Agents"]
+  paper: "https://arxiv.org/abs/2303.17760"
+  code: "https://github.com/camel-ai/camel"
+  github_repo: "camel-ai/camel"

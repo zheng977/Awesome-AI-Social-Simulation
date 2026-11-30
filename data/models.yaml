@@ -1,0 +1,441 @@
+- id: "dvr-2026"
+  title: "Distributionally-Verifiable Rewards for Human-Behavior Simulation"
+  authors: "Ruoyun Ma, Shuang Liu, Peiye Liu, Ao Qu, Baichuan Mo (Tsinghua / CMU / MIT)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-11"
+  subsection: "training-and-grounding"
+  takeaway: "Proposes Distributionally-Verifiable Rewards (DVR), a GRPO-compatible reward using online demographic-margin residuals that preserves individual accuracy while cutting OpinionQA JSD by 34.5% ID and 14.6% OOD without erasing subgroup structure."
+  domains: ["Sociology", "Politics"]
+  tags: ["RL", "Reward Design", "Distributional Alignment"]
+  paper: "https://arxiv.org/abs/2611.28048"
+
+- id: "spin-neurips-2026"
+  title: "SPIN: Enhancing LLMs with Cognitive-Affective Personality Inference for Simulating Human Social-Psychological Behavior"
+  authors: "Zhibo Deng, Dongyuan Li, Shuwen Ge, Renhe Jiang et al."
+  venue: "NeurIPS'26"
+  year: 2026
+  date: "2026-10"
+  subsection: "training-and-grounding"
+  takeaway: "Separates stable personality compilation from condition-specific cognitive-affective state elicitation before decision readout, beating static persona and CoT prompting on social-psychology replications."
+  domains: ["Psychology", "Sociology"]
+  tags: ["Cognitive-Affective", "Structured Inference"]
+  paper: "https://arxiv.org/abs/2610.08328"
+
+- id: "socio-foundation-2026"
+  title: "Socio-Foundation: A Model for Generalizable Individual Behavior Simulation via Hierarchical Capability Distillation"
+  authors: "Liang Wang, Wenxuan Xie, Xinyi Mou, Zhongyu Wei et al."
+  venue: "arXiv"
+  year: 2026
+  date: "2026-10"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Organizes individual simulation into the FONTS taxonomy (10M corpus, 29-metric IndiEval) and trains Socio-Foundation-8B via DAPO task experts, capability consolidation, and multi-teacher on-policy distillation."
+  domains: ["General", "Sociology"]
+  tags: ["Foundation Model", "Distillation", "RL"]
+  paper: "https://arxiv.org/abs/2610.08967"
+  model: "https://huggingface.co/SII-LancelotXie/Socio-Foundation-8B"
+
+- id: "mimesis-2026"
+  title: "MIMESIS: Learning User Simulators as Training Environments for Interactive Agents"
+  authors: "Hoang Phan, Dat Huynh, Andrey Zhmoginov, Qi Zeng, Deren Lei et al."
+  venue: "arXiv"
+  year: 2026
+  date: "2026-10"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Trains 4B/9B user simulators on human conversations with explicit reasoning supervision and 13 real interaction patterns, surpassing frontier models on SOUL-Index (65.7), RealUserSim, and SimulatorArena while improving multi-turn agent RL via Coached On-Policy Self-Distillation."
+  domains: ["General"]
+  tags: ["Foundation Model", "User Simulator", "RL"]
+  paper: "https://arxiv.org/abs/2610.09484"
+
+- id: "cross-centaur-2026"
+  title: "Cross-Centaur: Modeling Individual Decision-Making Across Psychological Tasks with Language Models"
+  authors: "Hikaru Asano, Hidezo Suganuma, Ryutaro Mori, Yukino Baba (University of Tokyo / RIKEN)"
+  venue: "EMNLP'26"
+  year: 2026
+  date: "2026-10"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Introduces Cross-Psych-101 (591 participants, 261,551 linked decisions across 12 bandit, tradeoff, structure, and social tasks) and trains Cross-Centaur to transfer individual behavioral tendencies across tasks, outperforming Centaur and off-the-shelf LLMs."
+  domains: ["Psychology", "Economics"]
+  tags: ["Foundation Model", "Cognitive Modeling", "Individual Fidelity"]
+  paper: "https://arxiv.org/abs/2610.23157"
+
+- id: "studentsim-2026"
+  title: "StudentSim: Training LLM-based Student Simulators"
+  authors: "Ke Yang, Chenglong Wang, Michel Galley, Jianfeng Gao et al. (Microsoft Research)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-09"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Turns sparse per-learner records into individualized student simulators via pooled training + per-student specialization, outperforming GPT-5.4 on StudentSimEval fidelity and tutor-RL utility."
+  domains: ["Org & Edu"]
+  tags: ["Student Simulator", "Pedagogy", "RL Reward"]
+  paper: "https://arxiv.org/abs/2609.01591"
+  code: "https://github.com/microsoft/StudentSim"
+  github_repo: "microsoft/StudentSim"
+
+- id: "palms-2026"
+  title: "PALMs: Using Multi Construct-Grounded Rationales for Modeling Population Preferences in LLMs"
+  authors: "Priyanka Dey, Brihi Joshi, Preyashi Poddar, Jieyu Zhao, Emilio Ferrara (USC / ISI)"
+  venue: "EMNLP'26"
+  year: 2026
+  date: "2026-08"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Trains Population Aligned Language Models for five countries using synthetic rationales grounded in psychological and cultural constructs as masked latent supervision during preference tuning, outperforming survey fine-tuning and demographic prompting across SimBench and PRISM."
+  domains: ["Sociology", "Psychology"]
+  tags: ["Foundation Model", "Cultural Alignment", "Preference Tuning"]
+  paper: "https://arxiv.org/abs/2608.01458"
+
+- id: "odyssim-2026"
+  title: "OdysSim: Building Foundation Models for Human Behavior Simulation"
+  authors: "Xuhui Zhou, Weiwei Sun, Weihua Du, Maarten Sap et al. (CMU)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-06"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Introduces the SOUL five-axis taxonomy, a 21.4M-interaction (10B-token) corpus with back-generated social contexts, and a Midtraining + RLVF + expert distillation pipeline; 8B OSim ranks #1 or tied-#1 on 8/23 SOUL-Index tasks and matches real users on tau-USI (93.2 vs. 93.5)."
+  domains: ["General"]
+  tags: ["Foundation Model", "Midtraining", "RLVF", "SOUL"]
+  paper: "https://arxiv.org/abs/2606.14199"
+  code: "https://github.com/sunnweiwei/OdysSim"
+  model: "https://huggingface.co/collections/cmu-lti/odyssim"
+  data: "https://huggingface.co/datasets/cmu-lti/osim-mid-training"
+  github_repo: "sunnweiwei/OdysSim"
+
+- id: "turing-rewards-2026"
+  title: "Learning User Simulators with Turing Rewards"
+  authors: "Yingshan Susan Wang, Cedegao E. Zhang, Linlu Qiu, Zexue He, Alex Pentland, Roger P. Levy, Yoon Kim (MIT)"
+  venue: "EMNLP'26"
+  year: 2026
+  date: "2026-06"
+  subsection: "training-and-grounding"
+  takeaway: "Proposes Turing-RL, replacing single-response imitation with discriminative LLM-judge Turing rewards that optimize for indistinguishability from real users across conversational chat and Reddit forums."
+  domains: ["General", "Sociology"]
+  tags: ["RL", "User Simulator", "Turing Reward"]
+  paper: "https://arxiv.org/abs/2606.19336"
+
+- id: "ditto-2026"
+  title: "Ditto: Reinforcing Human Behavior Simulation via Verbal Feedback"
+  authors: "Weiwei Sun, Xuhui Zhou, Jiarui Liu, Maarten Sap et al. (CMU)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-05"
+  subsection: "training-and-grounding"
+  takeaway: "Proposes Reinforcement Learning with Verbal Feedback (RLVF), turning textual LLM-judge critiques into feedback-conditioned teacher rollouts within GRPO to optimize open-ended behavioral fidelity."
+  domains: ["General"]
+  tags: ["RLVF", "Post-training"]
+  paper: "https://arxiv.org/abs/2605.20506"
+  code: "https://github.com/sunnweiwei/OdysSim"
+  model: "https://huggingface.co/sunweiwei/Ditto-8B"
+  github_repo: "sunnweiwei/OdysSim"
+
+- id: "social-r1-2026"
+  title: "Social-R1: Towards Human-like Social Reasoning in LLMs"
+  authors: "Jincenzi Wu, Yuxuan Lei, Jianxun Lian, Xing Xie, Helen Meng et al. (CUHK / Microsoft Research)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-03"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Introduces ToMBench-Hard and trains a 4B social reasoning model via RL with trajectory-level structural, logical, and information-density rewards, outperforming much larger models across eight social reasoning benchmarks."
+  domains: ["Psychology", "Sociology"]
+  tags: ["Foundation Model", "RL", "Social Reasoning"]
+  paper: "https://arxiv.org/abs/2603.09249"
+
+- id: "humanlm-2026"
+  title: "HumanLM: Simulating Users with State Alignment Beats Response Imitation"
+  authors: "Shirley Wu, Evelyn Choi, Diyi Yang, Jure Leskovec, James Zou et al. (Stanford)"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-03"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Generates psychologically grounded natural-language latent states (stance, emotion, style) aligned via RL before synthesizing responses, outperforming surface imitation on the 216k-response Humanual benchmark and a live 111-participant study."
+  domains: ["Psychology", "General"]
+  tags: ["Foundation Model", "Latent State", "RL"]
+  paper: "https://arxiv.org/abs/2603.03303"
+  project: "https://humanlm.stanford.edu/"
+
+- id: "abdulhai-2025-consistent-personas"
+  title: "Consistently Simulating Human Personas with Multi-Turn Reinforcement Learning"
+  authors: "Marwa Abdulhai, Ryan Cheng, Natasha Jaques et al."
+  venue: "NeurIPS'25"
+  year: 2025
+  date: "2025-11"
+  subsection: "training-and-grounding"
+  takeaway: "Formalizes prompt-to-line, line-to-line, and Q&A persona drift metrics and applies multi-turn RL to cut persona inconsistency by over 55% across patient, student, and social chat roles."
+  domains: ["Psychology", "Org & Edu", "Clinical"]
+  tags: ["Multi-Turn RL", "Persona Consistency"]
+  paper: "https://arxiv.org/abs/2511.00222"
+  code: "https://github.com/abdulhaim/consistent-LLMs"
+  github_repo: "abdulhaim/consistent-LLMs"
+
+- id: "userlm-2025"
+  title: "Flipping the Dialogue: Training and Evaluating User Language Models (UserLM)"
+  authors: "Tarek Naous, Philippe Laban et al. (Microsoft Research)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-10"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Flips human-assistant logs to post-train dedicated UserLMs (1B/8B) from base checkpoints; demonstrates that stronger assistant LLMs make worse user simulators, whereas UserLM-8B captures realistic intent decomposition and lexical variance."
+  domains: ["General"]
+  tags: ["Foundation Model", "User Simulator"]
+  paper: "https://arxiv.org/abs/2510.06552"
+  model: "https://huggingface.co/microsoft/UserLM-8b"
+
+- id: "social-world-models-2025"
+  title: "Social World Models"
+  authors: "Xuhui Zhou, Jiarui Liu, Akhila Yerukola, Hyunwoo Kim, Maarten Sap (CMU)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-09"
+  subsection: "training-and-grounding"
+  takeaway: "Formalizes structured social world states (S3AP) tracking observations, actions, and hidden mental states; boosts OpenAI o1 by +51% on FANToM and enables Foresee-and-Act inference planning for up to +18% on SOTOPIA-hard."
+  domains: ["Psychology", "Sociology"]
+  tags: ["Social World Model", "Theory of Mind", "Planning"]
+  paper: "https://arxiv.org/abs/2509.00559"
+  code: "https://github.com/XuhuiZhou/social-world-model"
+  github_repo: "XuhuiZhou/social-world-model"
+
+- id: "socrates-2025"
+  title: "Finetuning LLMs for Human Behavior Prediction in Social Science Experiments (Socrates & SocSci210)"
+  authors: "Aashish Kolluri et al. (Stanford)"
+  venue: "EMNLP'25"
+  year: 2025
+  date: "2025-09"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Constructs SocSci210 (2.9M responses from 400k+ participants across 210 NSF TESS studies) and finetunes Socrates-Llama-8B / Qwen-14B, improving unseen social science prediction alignment over GPT-4o while reducing demographic bias."
+  domains: ["Sociology", "Politics", "Economics", "Psychology"]
+  tags: ["Foundation Model", "Survey Fine-tuning", "Dataset"]
+  paper: "https://arxiv.org/abs/2509.05830"
+  project: "https://stanfordhci.github.io/socrates/"
+
+- id: "sotopia-rl-2025"
+  title: "Sotopia-RL: Reward Design for Social Intelligence"
+  authors: "Haofei Yu, Zhengyang Qi, Xuhui Zhou, Maarten Sap et al."
+  venue: "arXiv"
+  year: 2025
+  date: "2025-08"
+  subsection: "training-and-grounding"
+  takeaway: "Refines sparse episode-level social outcomes into utterance-level, multi-dimensional social rewards (Goal + Relationship + Knowledge) for online GRPO, mitigating partial observability and reward hacking."
+  domains: ["Sociology", "Psychology"]
+  tags: ["RL", "Reward Design", "Social Skills"]
+  paper: "https://arxiv.org/abs/2508.03905"
+  code: "https://github.com/sotopia-lab/sotopia-rl"
+  github_repo: "sotopia-lab/sotopia-rl"
+
+- id: "rlver-2025"
+  title: "RLVER: Reinforcement Learning with Verifiable Emotion Rewards for Empathetic Agents"
+  authors: "Peisong Wang, Ruotian Ma, Zhaopeng Tu, Xiaolong Li et al. (Tencent)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-07"
+  subsection: "training-and-grounding"
+  takeaway: "Uses self-consistent affective simulated users to emit deterministic emotion trajectory rewards during PPO/GRPO, lifting Qwen2.5-7B on Sentient-Benchmark from 13.3 to 79.2."
+  domains: ["Psychology"]
+  tags: ["RLVR", "Affective Simulation", "Empathy"]
+  paper: "https://arxiv.org/abs/2507.03112"
+  code: "https://github.com/Tencent/DigitalHuman/tree/main/RLVER"
+
+- id: "parastudent-2026"
+  title: "ParaStudent: Closing the Sim2Real Gap in User Simulators for AI Tutor Evaluation"
+  authors: "Rose Niousha, Mihran Miroyan, Abigail O'Neill, Joseph E. Gonzalez, Gireeja Ranade, John DeNero, Narges Norouzi (UC Berkeley)"
+  venue: "EMNLP'26"
+  year: 2026
+  date: "2025-07"
+  subsection: "training-and-grounding"
+  takeaway: "Fine-tunes novice programming student simulators on authentic revision traces, raising pre-deployment prediction of real student feedback uptake from near-chance (prompted baselines) to 0.80 AUC."
+  domains: ["Org & Edu"]
+  tags: ["User Simulator", "Sim2Real", "Pedagogy"]
+  paper: "https://arxiv.org/abs/2507.12674"
+
+- id: "centaur-2025"
+  title: "Centaur: A Foundation Model to Predict and Capture Human Cognition"
+  authors: "Marcel Binz, Elif Akata, Eric Schulz et al."
+  venue: "Nature'25"
+  year: 2025
+  date: "2025-07"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Finetunes Llama-3.1-70B on Psych-101 (10.6M trial-by-trial choices from 60k+ humans across 160 psychology experiments), surpassing domain-specific cognitive models and generalizing to novel tasks and neural activity alignment."
+  domains: ["Psychology"]
+  tags: ["Foundation Model", "Cognitive Modeling", "Dataset"]
+  paper: "https://arxiv.org/abs/2410.20268"
+  code: "https://github.com/marcelbinz/Llama-3.1-Centaur-70B"
+  project: "https://marcelbinz.github.io/centaur"
+  github_repo: "marcelbinz/Llama-3.1-Centaur-70B"
+
+- id: "big5-chat-2025"
+  title: "BIG5-CHAT: Shaping LLM Personalities Through Training on Human-Grounded Data"
+  authors: "Wenkai Li, Jiarui Liu, Andy Liu, Xuhui Zhou, Maarten Sap et al."
+  venue: "ACL'25"
+  year: 2025
+  date: "2025-07"
+  subsection: "training-and-grounding"
+  takeaway: "Releases 100k human-grounded dialogues encoding Big Five traits and shows SFT/DPO outperform prompt-based personality induction on BFI/IPIP-NEO while reproducing human personality-reasoning correlations."
+  domains: ["Psychology"]
+  tags: ["SFT/DPO", "Personality", "Dataset"]
+  paper: "https://arxiv.org/abs/2410.16491"
+  code: "https://github.com/wenkai-li/Big5-Chat"
+  github_repo: "wenkai-li/Big5-Chat"
+
+- id: "psymem-2026"
+  title: "PsyMem: Fine-grained Psychological Alignment and Explicit Memory Control for Advanced Role-Playing LLMs"
+  authors: "Xilong Cheng, Yunxiao Qin, Yuting Tan, Zhengnan Li, Ye Wang, Hongjiang Xiao, Yuan Zhang"
+  venue: "TACL'26"
+  year: 2026
+  date: "2025-05"
+  subsection: "training-and-grounding"
+  takeaway: "Pairs 26 fine-grained psychological indicators with explicit memory-alignment training over 5,414 characters and 38,962 novel dialogues so PsyMem-Qwen improves both character fidelity and memory consistency."
+  domains: ["Psychology", "General"]
+  tags: ["Role-Play", "Memory", "Psychological Alignment"]
+  paper: "https://arxiv.org/abs/2505.12814"
+
+- id: "befm-2025"
+  title: "Be.FM: Open Foundation Models for Human Behavior"
+  authors: "Yutong Xie, Zhuoheng Li, Xiyuan Wang, Matthew O. Jackson, Qiaozhu Mei et al. (UMich / Stanford)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-05"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Releases open behavioral foundation models (up to 70B) fine-tuned on diverse human decision-making and social-science data to predict individual and population behaviors, infer latent traits, and apply behavioral science knowledge."
+  domains: ["Psychology", "Economics", "Sociology"]
+  tags: ["Foundation Model", "Behavioral Science"]
+  paper: "https://arxiv.org/abs/2505.23058"
+  model: "https://huggingface.co/befm/Be.FM-70B"
+
+- id: "sotopia-omega-2025"
+  title: "SOTOPIA-Ω: Dynamic Strategy Injection Learning and Social Instruction Following Evaluation for Social Agents"
+  authors: "Wenyuan Zhang, Tianyun Liu, Mengxiao Song, Xiaodong Li, Tingwen Liu"
+  venue: "ACL'25"
+  year: 2025
+  date: "2025-02"
+  subsection: "training-and-grounding"
+  takeaway: "Dynamically injects negotiation-theory reasoning strategies into expert rollouts to break dialogue deadlocks and introduces Social Instruction Following (S-IF) metrics, enabling 7B agents to surpass GPT-4 on SOTOPIA."
+  domains: ["Sociology", "Psychology"]
+  tags: ["Strategy Injection", "Social Skills", "Post-training"]
+  paper: "https://arxiv.org/abs/2502.15538"
+  code: "https://github.com/WYRipple/SOTOPIA-Omega"
+  github_repo: "WYRipple/SOTOPIA-Omega"
+
+- id: "subpop-2025"
+  title: "Language Model Fine-Tuning on Scaled Survey Data for Predicting Distributions of Public Opinions (SubPOP)"
+  authors: "Joseph Suh, Erfan Jahanparast, Suhong Moon, Minwoo Kang, Serina Chang (UC Berkeley)"
+  venue: "ACL'25"
+  year: 2025
+  date: "2025-02"
+  subsection: "training-and-grounding"
+  takeaway: "Curates SubPOP (3,362 questions, 70k subpopulation-response pairs) and fine-tunes LLMs directly on survey response distributions, cutting the LLM-human gap by up to 46% and generalizing to unseen surveys and groups."
+  domains: ["Politics", "Sociology"]
+  tags: ["Survey Fine-tuning", "Distributional Alignment", "Dataset"]
+  paper: "https://arxiv.org/abs/2502.16761"
+  code: "https://github.com/JosephJeesungSuh/subpop"
+  github_repo: "JosephJeesungSuh/subpop"
+
+- id: "coser-2025"
+  title: "CoSER: Coordinating LLM-Based Persona Simulation of Established Roles"
+  authors: "Xintao Wang, Heng Wang, Yifei Zhang et al."
+  venue: "ICML'25"
+  year: 2025
+  date: "2025-02"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Curates authentic dialogues for 17,966 characters across 771 books and trains CoSER-8B/70B via Given-Circumstance Acting with multi-agent evaluation and penalty-based critics."
+  domains: ["General"]
+  tags: ["Foundation Model", "Role-Play", "Dataset"]
+  paper: "https://arxiv.org/abs/2502.09082"
+  code: "https://github.com/Neph0s/CoSER"
+  github_repo: "Neph0s/CoSER"
+
+- id: "collabllm-2025"
+  title: "CollabLLM: From Passive Responders to Active Collaborators"
+  authors: "Shirley Wu, Michel Galley, Baolin Peng, Hao Cheng, James Zou, Jure Leskovec, Jianfeng Gao (Stanford / Microsoft Research)"
+  venue: "ICML'25"
+  year: 2025
+  date: "2025-02"
+  subsection: "training-and-grounding"
+  takeaway: "ICML'25 Outstanding Paper using collaborative user simulation to estimate long-term Multiturn-aware Rewards for RL fine-tuning, raising task performance by 18.5%, interactivity by 46.3%, and user satisfaction by 17.6%."
+  domains: ["General"]
+  tags: ["RL", "Multi-turn Collaboration", "User Simulation"]
+  paper: "https://arxiv.org/abs/2502.00640"
+  code: "https://github.com/Wuyxin/collabllm"
+  github_repo: "Wuyxin/collabllm"
+
+- id: "culturellm-2024"
+  title: "CultureLLM: Incorporating Cultural Differences into Large Language Models"
+  authors: "Cheng Li, Mengzhuo Chen, Jindong Wang, Sunayana Sitaram, Xing Xie (Microsoft Research)"
+  venue: "NeurIPS'24"
+  year: 2024
+  date: "2024-12"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Augments just 50 World Values Survey seed items via semantic data augmentation to fine-tune culture-specific and unified models across 9 cultures, beating GPT-3.5/Gemini Pro across 60 cultural datasets."
+  domains: ["Sociology", "Politics"]
+  tags: ["Foundation Model", "Cultural Alignment", "Survey Fine-tuning"]
+  paper: "https://proceedings.neurips.cc/paper_files/paper/2024/hash/9a16935bf54c4af233e25d998b7f4a2c-Abstract-Conference.html"
+  code: "https://github.com/Scarelette/CultureLLM"
+  github_repo: "Scarelette/CultureLLM"
+
+- id: "thousand-people-2024"
+  title: "Generative Agent Simulations of 1,000 People"
+  authors: "Joon Sung Park, Carolyn Q. Zou, Aaron Shaw, Michael S. Bernstein et al. (Stanford)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-11"
+  subsection: "training-and-grounding"
+  takeaway: "Grounds 1,052 individual agents in two-hour qualitative life interviews, achieving 85% of human test-retest accuracy on the General Social Survey and reducing demographic bias compared to brief persona prompts."
+  domains: ["Sociology", "Psychology", "Politics"]
+  tags: ["Interview Grounding", "Individual Fidelity"]
+  paper: "https://arxiv.org/abs/2411.10109"
+
+- id: "personahub-2024"
+  title: "Scaling Synthetic Data Creation with 1,000,000,000 Personas (PersonaHub)"
+  authors: "Tao Ge, Xin Chan, Xiaoyang Wang, Dian Yu, Haitao Mi, Dong Yu (Tencent AI Lab)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-06"
+  subsection: "training-and-grounding"
+  takeaway: "Curates 1 billion diverse personas automatically from web text to drive persona-conditioned synthetic data generation across reasoning, instructions, NPCs, and behavioral simulation pipelines."
+  domains: ["General", "Sociology"]
+  tags: ["Persona Grounding", "Synthetic Data", "Dataset"]
+  paper: "https://arxiv.org/abs/2406.20094"
+  code: "https://github.com/tencent-ailab/persona-hub"
+  data: "https://huggingface.co/datasets/proj-persona/PersonaHub"
+  github_repo: "tencent-ailab/persona-hub"
+
+- id: "sotopia-pi-2024"
+  title: "SOTOPIA-π: Interactive Learning of Socially Intelligent Language Agents"
+  authors: "Ruiyi Wang, Haofei Yu, Wenxin Zhang, Maarten Sap et al."
+  venue: "ACL'24"
+  year: 2024
+  date: "2024-03"
+  subsection: "training-and-grounding"
+  takeaway: "Combines behavior cloning and self-reinforcement from multi-agent social rollouts so open 7B agents reach GPT-4-level social goal completion without losing general QA capability."
+  domains: ["Sociology"]
+  tags: ["Self-Play", "Behavior Cloning"]
+  paper: "https://aclanthology.org/2024.acl-long.510/"
+  code: "https://github.com/sotopia-lab/sotopia-pi"
+  github_repo: "sotopia-lab/sotopia-pi"
+
+- id: "character-llm-2023"
+  title: "Character-LLM: A Trainable Agent for Role-Playing"
+  authors: "Yunfan Shao, Linyang Li, Junqi Dai, Xipeng Qiu (Fudan)"
+  venue: "EMNLP'23"
+  year: 2023
+  date: "2023-12"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Pioneers experience-upload fine-tuning to turn open LLMs into dedicated personal simulacra of historical figures (e.g., Beethoven, Cleopatra, Caesar) evaluated via interactive character interviews."
+  domains: ["General", "Psychology"]
+  tags: ["Foundation Model", "Role-Play", "Experience Upload"]
+  paper: "https://aclanthology.org/2023.emnlp-main.814/"
+  code: "https://github.com/choosewhatulike/trainable-agents"
+  github_repo: "choosewhatulike/trainable-agents"
+
+- id: "rolellm-2024"
+  title: "RoleLLM: Benchmarking, Eliciting, and Enhancing Role-Playing Abilities of Large Language Models"
+  authors: "Zekun Moore Wang, Zhongyuan Peng, Haoran Que, Jie Fu, Junran Peng et al."
+  venue: "Findings ACL'24"
+  year: 2024
+  date: "2023-10"
+  subsection: "behavioral-foundation-models"
+  takeaway: "Introduces RoleBench (100 roles, 168k samples) and Role-Conditioned Instruction Tuning (RoCIT), training open RoleLLaMA and RoleGLM models that match GPT-4 role-playing style and character knowledge."
+  domains: ["General"]
+  tags: ["Foundation Model", "Role-Play", "Dataset"]
+  paper: "https://arxiv.org/abs/2310.00746"
+  code: "https://github.com/InteractiveNLP-Team/RoleLLM-public"
+  data: "https://huggingface.co/datasets/ZenMoore/RoleBench"
+  github_repo: "InteractiveNLP-Team/RoleLLM-public"

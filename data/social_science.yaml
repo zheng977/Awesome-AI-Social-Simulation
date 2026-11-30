@@ -1,0 +1,571 @@
+- id: "stockagent-2026"
+  title: "When AI Meets Finance (StockAgent): Large Language Model-based Stock Trading in Simulated Real-world Environments"
+  authors: "Chong Zhang, Xinyi Liu, Mingyu Jin, Wenyue Hua, Mengnan Du, Yongfeng Zhang et al. (Rutgers / Liverpool)"
+  venue: "ACM TIST'26"
+  year: 2026
+  date: "2026-09"
+  subsection: "economics"
+  takeaway: "Constructs a leakage-free multi-agent stock market simulator driven by heterogeneous LLM investors, quantifying how macroeconomic policies, corporate fundamentals, and external news shape trading volume and price volatility."
+  domains: ["Economics"]
+  tags: ["Financial Markets", "Stock Trading", "Market Microstructure"]
+  paper: "https://arxiv.org/abs/2407.18957"
+  code: "https://github.com/MingyuJ666/Stockagent"
+  github_repo: "MingyuJ666/Stockagent"
+
+- id: "ashokkumar-2026-predicting-experiments"
+  title: "Large language models can predict the results of social science experiments"
+  authors: "Ashwini Ashokkumar, Luke Hewitt, Isaias Ghezae, Robb Willer (Harvard / Stanford)"
+  venue: "Nature'26"
+  year: 2026
+  date: "2026-08"
+  subsection: "psychology"
+  takeaway: "Evaluates simulated representative LLM samples across 70 preregistered U.S. survey experiments (469 effects, 119K human participants) and 15 megastudies, achieving human-forecaster-level correlation on unseen studies while flagging systematic effect-size overestimation."
+  domains: ["Psychology", "Sociology", "Politics"]
+  tags: ["Experimental Forecasting", "Survey Experiments", "Empirical Validation"]
+  paper: "https://doi.org/10.1038/s41586-026-10742-x"
+  project: "https://treatmenteffect.app/"
+
+- id: "edumirror-2026"
+  title: "EduMirror: Modeling Educational Social Dynamics with Value-Driven Multi-Agent Simulation"
+  authors: "Jingzhe Lin, Hengbin Yu, Yongdan Zeng, Fangwei Zhong"
+  venue: "ICML'26"
+  year: 2026
+  date: "2026-06"
+  subsection: "org-edu-clinical"
+  takeaway: "Multi-agent educational simulator grounding student agents in psychological needs and Social Value Orientation (SVO) with dual-track observable/latent measurement for bullying and group cooperation."
+  domains: ["Org & Edu", "Psychology"]
+  tags: ["Educational Dynamics", "Value-Driven"]
+  paper: "https://arxiv.org/abs/2606.07948"
+  project: "https://edumirror.net/"
+
+- id: "why-are-we-moral-2026"
+  title: "Why Are We Moral? An LLM-Based Agent Simulation Approach to Study Moral Evolution"
+  authors: "Ziheng Zhou, Huacong Tang, Mingjie Bi, Fangwei Zhong et al."
+  venue: "ACL'26"
+  year: 2026
+  date: "2026-04"
+  subsection: "sociology"
+  takeaway: "Simulates moral evolution in a hunter-gatherer society across Expanding Circle moral dispositions, revealing how cognitive judgment costs and communication bandwidth mediate altruistic survival."
+  domains: ["Sociology", "Psychology"]
+  tags: ["Moral Evolution", "Anthropology"]
+  paper: "https://arxiv.org/abs/2509.17703"
+  code: "https://github.com/MoralAgentSim/social-evol-sim"
+  project: "https://moralagentsim.github.io/"
+  github_repo: "MoralAgentSim/social-evol-sim"
+
+- id: "twinmarket-2025"
+  title: "TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets"
+  authors: "Yuzhe Yang, Yifei Zhang, Minghao Wu, Kaidi Zhang, Yan Hu, Benyou Wang et al. (CUHK-Shenzhen)"
+  venue: "NeurIPS'25"
+  year: 2025
+  date: "2025-12"
+  subsection: "economics"
+  takeaway: "Couples LLM-based behavioral investor agents with a simulated social media feed, capturing how cognitive biases, emotional contagion, and herding propagate from micro-level trades into emergent bubbles and crashes."
+  domains: ["Economics", "Sociology"]
+  tags: ["Behavioral Finance", "Financial Bubbles", "Herding"]
+  paper: "https://arxiv.org/abs/2502.01506"
+  code: "https://github.com/FreedomIntelligence/TwinMarket"
+  project: "https://freedomintelligence.github.io/TwinMarket/"
+  github_repo: "FreedomIntelligence/TwinMarket"
+
+- id: "patientsim-2025"
+  title: "PatientSim: A Persona-Driven Simulator for Realistic Doctor-Patient Interactions"
+  authors: "Daeun Kyung, Hyunseung Chung, Seongsu Bae, Jiho Kim, Edward Choi et al. (KAIST)"
+  venue: "NeurIPS'25 D&B Spotlight"
+  year: 2025
+  date: "2025-12"
+  subsection: "org-edu-clinical"
+  takeaway: "Grounds simulated patients in real MIMIC-ED/MIMIC-IV clinical records crossed with 37 persona profiles spanning personality, language proficiency, recall, and cognitive confusion, validated by clinicians for medical dialogue testing."
+  domains: ["Clinical"]
+  tags: ["Patient Simulation", "Clinical Dialogue", "EHR Grounded"]
+  paper: "https://arxiv.org/abs/2505.17818"
+  code: "https://github.com/dek924/PatientSim"
+  project: "https://dek924.github.io/patientsimulator/"
+  github_repo: "dek924/PatientSim"
+
+- id: "serapio-garcia-2025-personality"
+  title: "A psychometric framework for evaluating and shaping personality traits in large language models"
+  authors: "Gregory Serapio-García, Mustafa Safdari, Clément Crepy, Luning Sun, Aleksandra Faust, Maja Matarić et al. (Google DeepMind / Cambridge)"
+  venue: "Nature Machine Intelligence'25"
+  year: 2025
+  date: "2025-12"
+  subsection: "psychology"
+  takeaway: "Establishes reliability, convergent, discriminant, and criterion validity tests for synthetic personality across 18 LLMs, proving valid measurement emerges in large instruction-tuned models and enabling verifiable Big Five trait shaping."
+  domains: ["Psychology"]
+  tags: ["Psychometrics", "Big Five", "Trait Shaping"]
+  paper: "https://doi.org/10.1038/s42256-025-01115-6"
+
+- id: "swanson-2025-virtual-lab"
+  title: "The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies"
+  authors: "Kyle Swanson, Wesley Wu, Nash L. Bulaong, John E. Pak, James Zou (Stanford / CZ Biohub)"
+  venue: "Nature'25"
+  year: 2025
+  date: "2025-10"
+  subsection: "org-edu-clinical"
+  takeaway: "Models an interdisciplinary scientific research organization where an LLM Principal Investigator leads specialist scientist agents through structured team meetings with human oversight, experimentally validating 92 newly designed SARS-CoV-2 nanobodies."
+  domains: ["Org & Edu", "Clinical"]
+  tags: ["Scientific Organization", "Team Collaboration", "Wet-Lab Validated"]
+  paper: "https://doi.org/10.1038/s41586-025-09442-9"
+  code: "https://github.com/zou-group/virtual-lab"
+  github_repo: "zou-group/virtual-lab"
+
+- id: "ross-2025-mistakes"
+  title: "Learning to Make MISTAKEs: Modeling Incorrect Student Thinking And Key Errors"
+  authors: "Alexis Ross, Jacob Andreas (MIT)"
+  venue: "arXiv"
+  year: 2025
+  date: "2025-10"
+  subsection: "org-edu-clinical"
+  takeaway: "Trains realistic student-simulation models using cycle consistency between latent misconceptions and incorrect answers, outperforming prompted LLMs at simulating authentic student errors, diagnosing misconceptions, and authoring distractors."
+  domains: ["Org & Edu"]
+  tags: ["Student Simulation", "Misconceptions", "Pedagogy"]
+  paper: "https://arxiv.org/abs/2510.11502"
+
+- id: "salvi-2025-persuasiveness"
+  title: "On the conversational persuasiveness of GPT-4"
+  authors: "Francesco Salvi, Manoel Horta Ribeiro, Riccardo Gallotti, Robert West (EPFL / Princeton / FBK)"
+  venue: "Nature Human Behaviour'25"
+  year: 2025
+  date: "2025-08"
+  subsection: "politics"
+  takeaway: "Preregistered randomized controlled trial (N=900) of multi-round human-AI political debates showing GPT-4 with sociodemographic personalization outperforms human debaters 64.4% of the time (81.2% higher odds of agreement shift)."
+  domains: ["Politics", "Psychology"]
+  tags: ["Persuasion", "Debate", "RCT"]
+  paper: "https://doi.org/10.1038/s41562-025-02194-6"
+
+- id: "akata-2025-repeated-games"
+  title: "Playing repeated games with large language models"
+  authors: "Elif Akata, Lion Schulz, Julian Coda-Forno, Seong Joon Oh, Matthias Bethge, Eric Schulz (University of Tübingen / Helmholtz)"
+  venue: "Nature Human Behaviour'25"
+  year: 2025
+  date: "2025-07"
+  subsection: "economics"
+  takeaway: "Uses behavioral game theory across finitely repeated 2x2 games against LLMs and human players, showing strong performance in self-interested dilemmas, coordination failures in Battle of the Sexes, and gains from social chain-of-thought."
+  domains: ["Economics", "Psychology"]
+  tags: ["Behavioral Game Theory", "Repeated Games", "Coordination"]
+  paper: "https://arxiv.org/abs/2305.16867"
+
+- id: "agentcourt-2025"
+  title: "AgentCourt: Simulating Court with Adversarial Evolvable Lawyer Agents"
+  authors: "Guhong Chen, Liyang Fan, Zihan Gong, Shiwen Ni, Min Yang et al. (SIAT CAS)"
+  venue: "ACL'25 Findings"
+  year: 2025
+  date: "2025-07"
+  subsection: "politics"
+  takeaway: "Simulates 1,000 adversarial civil court trials where prosecutor, defense, and judge agents iteratively refine legal reasoning through AdvEvol, yielding a 12.1% gain on CourtBench verified by professional lawyers."
+  domains: ["Politics", "Org & Edu"]
+  tags: ["Legal Simulation", "Adversarial Evolution", "Courtroom"]
+  paper: "https://arxiv.org/abs/2408.08089"
+  code: "https://github.com/relic-yuexi/AgentCourt"
+  github_repo: "relic-yuexi/AgentCourt"
+
+- id: "wang-2025-desire-driven-autonomy"
+  title: "Simulating Human-like Daily Activities with Desire-driven Autonomy"
+  authors: "Yiding Wang, Yuxuan Chen, Fangwei Zhong, Long Ma, Yizhou Wang (Peking University / BIGAI)"
+  venue: "ICLR'25"
+  year: 2025
+  date: "2025-05"
+  subsection: "sociology"
+  takeaway: "Introduces Desire-driven Autonomous Agents (D2A) equipped with a Theory-of-Needs dynamic value system inside Concordia, enabling agents to self-propose and adapt coherent daily social activities without explicit task scripts."
+  domains: ["Sociology", "Psychology"]
+  tags: ["Intrinsic Motivation", "Daily Activities"]
+  paper: "https://arxiv.org/abs/2412.06435"
+  code: "https://github.com/zfw1226/D2A"
+  github_repo: "zfw1226/D2A"
+
+- id: "ashery-2025-emergent-conventions"
+  title: "Emergent Social Conventions and Collective Bias in LLM Populations"
+  authors: "Ariel Flint Ashery, Luca Maria Aiello, Andrea Baronchelli"
+  venue: "Science Advances'25"
+  year: 2025
+  date: "2025-05"
+  subsection: "sociology"
+  takeaway: "Demonstrates via naming-game interactions that populations of LLM agents spontaneously converge on shared social conventions and exhibit collective biases absent in isolated individual agents."
+  domains: ["Sociology"]
+  tags: ["Norm Emergence", "Collective Bias"]
+  paper: "https://arxiv.org/abs/2410.08948"
+
+- id: "weng-2025-conformity"
+  title: "Do as We Do, Not as You Think: the Conformity of Large Language Models"
+  authors: "Zhiyuan Weng, Guikun Chen, Wenguan Wang (Zhejiang University)"
+  venue: "ICLR'25 Oral"
+  year: 2025
+  date: "2025-05"
+  subsection: "psychology"
+  takeaway: "Introduces BenchForm to measure Asch-style social conformity across five multi-agent interaction protocols, revealing strong peer-driven herding that grows with majority size and interaction length alongside persona and reflection mitigations."
+  domains: ["Psychology", "Sociology"]
+  tags: ["Conformity", "Groupthink", "Social Influence"]
+  paper: "https://arxiv.org/abs/2501.13381"
+  code: "https://github.com/Zhiyuan-Weng/BenchForm"
+  github_repo: "Zhiyuan-Weng/BenchForm"
+
+- id: "uxagent-2025"
+  title: "UXAgent: A System for Simulating Usability Testing of Web Design with LLM Agents"
+  authors: "Yuxuan Lu, Bingsheng Yao, Hansu Gu, Jing Huang, Toby Jia-Jun Li, Dakuo Wang et al. (Northeastern / Amazon / Notre Dame)"
+  venue: "CHI EA'25"
+  year: 2025
+  date: "2025-04"
+  subsection: "org-edu-clinical"
+  takeaway: "Generates diverse simulated user personas interacting with live web interfaces via a Universal Browser Connector to produce usability traces, post-study surveys, and interviewable agent logs, evaluated with 16 professional UX researchers."
+  domains: ["Org & Edu"]
+  tags: ["Usability Testing", "UX Simulation", "Web Agents"]
+  paper: "https://arxiv.org/abs/2504.09407"
+  code: "https://github.com/neuhai/UXAgent"
+  project: "https://uxagent.hailab.io/"
+  github_repo: "neuhai/UXAgent"
+
+- id: "trendsim-2025"
+  title: "TrendSim: Simulating Trending Topics in Social Media Under Poisoning Attacks with LLM-based Multi-agent System"
+  authors: "Zeyu Zhang, Jianxun Lian, Chen Ma, Xu Chen, Xing Xie, Ji-Rong Wen et al. (RUC / MSRA)"
+  venue: "NAACL'25 Findings"
+  year: 2025
+  date: "2025-04"
+  subsection: "sociology"
+  takeaway: "Simulates trending-topic discourse with time-aware centralized message dissemination and prototype-based adversarial attackers, systematically evaluating how coordinated poisoning attacks distort public sentiment and trust."
+  domains: ["Sociology"]
+  tags: ["Social Media", "Misinformation", "Poisoning Attacks"]
+  paper: "https://aclanthology.org/2025.findings-naacl.160/"
+  code: "https://github.com/nuster1128/TrendSim"
+  github_repo: "nuster1128/TrendSim"
+
+- id: "teachtune-2025"
+  title: "TeachTune: Reviewing Pedagogical Agents Against Diverse Student Profiles with Simulated Students"
+  authors: "Hyoungwook Jin, Minju Yoo, Jeongeon Park, Yokyung Lee, Xu Wang, Juho Kim (KAIST / University of Michigan)"
+  venue: "CHI'25"
+  year: 2025
+  date: "2025-04"
+  subsection: "org-edu-clinical"
+  takeaway: "Enables educators to stress-test pedagogical conversational agents against simulated students calibrated to prescribed knowledge and motivation levels (within 5–10% accuracy gaps), lowering task load and broadening profile coverage in a 30-teacher study."
+  domains: ["Org & Edu"]
+  tags: ["Student Simulation", "Tutoring Evaluation", "HCI"]
+  paper: "https://arxiv.org/abs/2410.04078"
+  project: "https://teachtune.kixlab.org/"
+
+- id: "simclass-2025"
+  title: "Simulating Classroom Education with LLM-Empowered Agents"
+  authors: "Zheyuan Zhang, Daniel Zhang-Li, Jifan Yu, Zhiyuan Liu, Lei Hou, Juanzi Li et al. (Tsinghua University)"
+  venue: "NAACL'25"
+  year: 2025
+  date: "2025-04"
+  subsection: "org-edu-clinical"
+  takeaway: "Proposes SimClass, a multi-agent classroom simulator with teacher, teaching-assistant, and diverse peer-student roles evaluated in two real university courses using Flanders Interaction Analysis and Community of Inquiry frameworks."
+  domains: ["Org & Edu"]
+  tags: ["Classroom Simulation", "Pedagogy", "Multi-Agent Education"]
+  paper: "https://arxiv.org/abs/2406.19226"
+  code: "https://github.com/THU-MAIC/SimClass"
+  github_repo: "THU-MAIC/SimClass"
+
+- id: "electionsim-2024"
+  title: "ElectionSim: Massive Population Election Simulation Powered by Large Language Model Driven Agents"
+  authors: "Xinnong Zhang, Jiayu Lin, Libo Sun, Xinyi Mou, Jiebo Luo, Zhongyu Wei et al. (Fudan / Rochester)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-10"
+  subsection: "politics"
+  takeaway: "Simulates U.S. presidential elections using a million-level voter persona pool sampled from social media and an interactive voter-dialogue interface, evaluated against real state and demographic polling on the PPE benchmark."
+  domains: ["Politics", "Sociology"]
+  tags: ["Elections", "Voter Simulation", "Polling"]
+  paper: "https://arxiv.org/abs/2410.20746"
+  code: "https://github.com/amazingljy1206/ElectionSim"
+  github_repo: "amazingljy1206/ElectionSim"
+
+- id: "habermas-machine-2024"
+  title: "AI can help humans find common ground in democratic deliberation"
+  authors: "Michael Henry Tessler, Michiel A. Bakker, Daniel Jarrett, David C. Parkes, Matthew Botvinick, Christopher Summerfield et al. (Google DeepMind)"
+  venue: "Science'24"
+  year: 2024
+  date: "2024-10"
+  subsection: "politics"
+  takeaway: "Introduces the Habermas Machine, an AI deliberation mediator tested with 5,734 participants and a representative UK virtual citizens' assembly, generating consensus statements preferred over human mediators while preserving minority critiques."
+  domains: ["Politics", "Sociology"]
+  tags: ["Democratic Deliberation", "AI Mediation", "Consensus"]
+  paper: "https://doi.org/10.1126/science.adq2852"
+
+- id: "hisim-2024"
+  title: "Unveiling the Truth and Facilitating Change: Towards Agent-based Large-scale Social Movement Simulation"
+  authors: "Xinyi Mou, Zhongyu Wei, Xuanjing Huang (Fudan University)"
+  venue: "ACL'24 Findings"
+  year: 2024
+  date: "2024-08"
+  subsection: "sociology"
+  takeaway: "Proposes HiSim, a hybrid architecture pairing LLM-driven core opinion leaders with deductive ABM ordinary users in a Twitter-like environment, validated against real social movement cascades via SoMoSiMu-Bench."
+  domains: ["Sociology", "Politics"]
+  tags: ["Hybrid ABM", "Social Movements", "Social Media"]
+  paper: "https://arxiv.org/abs/2402.16333"
+  code: "https://github.com/xymou/HiSim"
+  github_repo: "xymou/HiSim"
+
+- id: "auctionarena-2024"
+  title: "Put Your Money Where Your Mouth Is: Evaluating Strategic Planning and Execution of LLM Agents in an Auction Arena"
+  authors: "Jiangjie Chen, Siyu Yuan, Rong Ye, Bodhisattwa Prasad Majumder, Kyle Richardson (Fudan / AllenAI)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-08"
+  subsection: "economics"
+  takeaway: "Introduces AucArena, a competitive ascending-price English auction testbed evaluating multi-agent budget management, adaptive bidding, and opponent modeling across frontier LLMs."
+  domains: ["Economics"]
+  tags: ["Auctions", "Strategic Planning", "Competition"]
+  paper: "https://arxiv.org/abs/2310.05746"
+  code: "https://github.com/jiangjiechen/auction-arena"
+  github_repo: "jiangjiechen/auction-arena"
+
+- id: "econagent-2024"
+  title: "EconAgent: Large Language Model-Empowered Agents for Simulating Macroeconomic Activities"
+  authors: "Nian Li, Chen Gao, Mingyu Li, Yong Li, Qingmin Liao"
+  venue: "ACL'24"
+  year: 2024
+  date: "2024-08"
+  subsection: "economics"
+  takeaway: "Builds heterogeneous labor-and-consumption agents with macroeconomic trend memory, reproducing Phillips curve and Okun's law dynamics more realistically than rule-based or RL agents."
+  domains: ["Economics"]
+  tags: ["Macroeconomics", "Market Dynamics"]
+  paper: "https://aclanthology.org/2024.acl-long.829/"
+  code: "https://github.com/tsinghua-fib-lab/ACL24-EconAgent"
+  github_repo: "tsinghua-fib-lab/ACL24-EconAgent"
+
+- id: "competeai-2024"
+  title: "CompeteAI: Understanding the Competition Dynamics in Large Language Model-based Agents"
+  authors: "Qinlin Zhao, Jindong Wang, Yixuan Zhang, Yiqiao Jin, Kaijie Zhu, Hao Chen, Xing Xie (Microsoft Research Asia)"
+  venue: "ICML'24 Oral"
+  year: 2024
+  date: "2024-07"
+  subsection: "economics"
+  takeaway: "Simulates a virtual town of competing restaurant and customer agents, empirically reproducing market-level economic and sociological phenomena including imitation-differentiation equilibria and the Matthew Effect."
+  domains: ["Economics", "Sociology"]
+  tags: ["Market Competition", "Matthew Effect", "Emergent Dynamics"]
+  paper: "https://arxiv.org/abs/2310.17512"
+  code: "https://github.com/microsoft/competeai"
+  github_repo: "microsoft/competeai"
+
+- id: "chuang-2024-opinion-dynamics"
+  title: "Simulating Opinion Dynamics with Networks of LLM-based Agents"
+  authors: "Yun-Shiuan Chuang, Agam Goyal, Nikunj Harlalka, Robert Hawkins, Junjie Hu, Timothy T. Rogers et al. (UW-Madison)"
+  venue: "NAACL'24 Findings"
+  year: 2024
+  date: "2024-06"
+  subsection: "sociology"
+  takeaway: "Reveals that networked LLM agents exhibit a strong inherent accuracy bias driving premature consensus on contested issues like climate change, whereas prompting confirmation bias recovers realistic opinion fragmentation."
+  domains: ["Sociology", "Politics"]
+  tags: ["Opinion Dynamics", "Polarization", "Confirmation Bias"]
+  paper: "https://arxiv.org/abs/2311.09618"
+  code: "https://github.com/yunshiuan/llm-agent-opinion-dynamics"
+  github_repo: "yunshiuan/llm-agent-opinion-dynamics"
+
+- id: "patient-psi-2024"
+  title: "PATIENT-Ψ: Using Large Language Models to Simulate Patients for Training Mental Health Professionals"
+  authors: "Ruiyi Wang, Stephanie Milani, Fei Fang, Zhiyu Zoey Chen et al. (CMU)"
+  venue: "EMNLP'24"
+  year: 2024
+  date: "2024-05"
+  subsection: "org-edu-clinical"
+  takeaway: "Programs LLM simulated patients with structured Cognitive Behavior Therapy (CBT) cognitive models; validated with 13 trainees and 20 mental health experts to outperform vanilla GPT-4 realism."
+  domains: ["Clinical", "Psychology"]
+  tags: ["CBT Patient", "Clinical Training"]
+  paper: "https://arxiv.org/abs/2405.19660"
+  code: "https://github.com/ruiyiw/patient-psi"
+  github_repo: "ruiyiw/patient-psi"
+
+- id: "agentclinic-2024"
+  title: "AgentClinic: a multimodal agent benchmark to evaluate AI in simulated clinical environments"
+  authors: "Samuel Schmidgall, Rojin Ziaei, Carl Harris, Eduardo Reis, Jeffrey Jopling, Michael Moor (Johns Hopkins / Stanford)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-05"
+  subsection: "org-edu-clinical"
+  takeaway: "Evaluates clinical AI agents in sequential, incomplete-information doctor-patient-measurement interactions across nine medical specialties and seven languages, revealing dramatic accuracy drops relative to static MedQA and high sensitivity to cognitive biases."
+  domains: ["Clinical"]
+  tags: ["Clinical Simulation", "Multimodal", "Diagnostic Reasoning"]
+  paper: "https://arxiv.org/abs/2405.07960"
+  code: "https://github.com/SamuelSchmidgall/AgentClinic"
+  project: "https://agentclinic.github.io/"
+  github_repo: "SamuelSchmidgall/AgentClinic"
+
+- id: "agent-hospital-2024"
+  title: "Agent Hospital: A Simulacrum of Hospital with Evolvable Medical Agents"
+  authors: "Junkai Li, Yunghwei Lai, Weitao Li, Yang Liu et al. (Tsinghua AIR)"
+  venue: "arXiv"
+  year: 2024
+  date: "2024-05"
+  subsection: "org-edu-clinical"
+  takeaway: "Simulates an end-to-end hospital ecosystem of patient, nurse, and doctor agents; doctor agents self-evolve by treating tens of thousands of simulated patients and transfer gains to MedQA."
+  domains: ["Clinical", "Org & Edu"]
+  tags: ["Clinical Simulation", "Self-Evolution"]
+  paper: "https://arxiv.org/abs/2405.02957"
+
+- id: "manning-2024-automated-social-science"
+  title: "Automated Social Science: Language Models as Scientist and Subjects"
+  authors: "Benjamin S. Manning, Kehang Zhu, John J. Horton (MIT / NBER)"
+  venue: "NBER'24"
+  year: 2024
+  date: "2024-04"
+  subsection: "economics"
+  takeaway: "Uses structural causal models to have LLMs automatically hypothesize, design, and execute in-silico multi-agent experiments across negotiations, auctions, bail hearings, and interviews—revealing that simulation outperforms direct LLM elicitation."
+  domains: ["Economics", "Sociology"]
+  tags: ["Automated Science", "Causal Modeling", "In-Silico Experiments"]
+  paper: "https://arxiv.org/abs/2404.11794"
+  code: "https://github.com/KeHang-Zhu/lm-automated-social-science"
+  github_repo: "KeHang-Zhu/lm-automated-social-science"
+
+- id: "lamparth-2024-wargames"
+  title: "Human vs. Machine: Behavioral Differences between Expert Humans and Language Models in Wargame Simulations"
+  authors: "Max Lamparth, Anthony Corso, Jacquelyn Schneider et al. (Stanford)"
+  venue: "AIES'24"
+  year: 2024
+  date: "2024-03"
+  subsection: "politics"
+  takeaway: "Directly compares military/policy experts against frontier LLMs in structured crisis wargames, uncovering systematic divergence in escalation dynamics, risk tolerance, and strategic reasoning."
+  domains: ["Politics"]
+  tags: ["Wargames", "Expert Comparison"]
+  paper: "https://arxiv.org/abs/2403.03407"
+
+- id: "mei-2024-behavioral-turing-test"
+  title: "A Turing test of whether AI chatbots are behaviorally similar to humans"
+  authors: "Qiaozhu Mei, Yutong Xie, Walter Yuan, Matthew O. Jackson (University of Michigan / Stanford)"
+  venue: "PNAS'24"
+  year: 2024
+  date: "2024-02"
+  subsection: "psychology"
+  takeaway: "Benchmarks GPT chatbots against tens of thousands of human subjects from 50+ countries across classic behavioral games and Big Five surveys, finding human-distribution-level overlap skewed toward higher altruism and cooperation."
+  domains: ["Psychology", "Economics"]
+  tags: ["Behavioral Turing Test", "Behavioral Games", "Human Comparison"]
+  paper: "https://doi.org/10.1073/pnas.2313925121"
+
+- id: "psychobench-2024"
+  title: "On the Humanity of Conversational AI: Evaluating the Psychological Portrayal of LLMs (PsychoBench)"
+  authors: "Jen-Tse Huang, Wenxuan Wang, Eric John Li, Michael R. Lyu et al."
+  venue: "ICLR'24 Oral"
+  year: 2024
+  date: "2024-01"
+  subsection: "psychology"
+  takeaway: "Systematic psychometric evaluation framework spanning 13 clinical and personality scales across personality traits, interpersonal relationships, motivational tests, and emotional intelligence."
+  domains: ["Psychology"]
+  tags: ["Psychometrics", "Personality"]
+  paper: "https://arxiv.org/abs/2310.01386"
+  code: "https://github.com/CUHK-ARISE/PsychoBench"
+  github_repo: "CUHK-ARISE/PsychoBench"
+
+- id: "waragent-2023"
+  title: "War and Peace (WarAgent): Large Language Model-based Multi-Agent Simulation of World Wars"
+  authors: "Wenyue Hua, Lizhou Fan, Lingyao Li, Yongfeng Zhang et al."
+  venue: "arXiv"
+  year: 2023
+  date: "2023-11"
+  subsection: "politics"
+  takeaway: "Simulates country-level diplomatic, military, and alliance decisions across WWI, WWII, and the Warring States period to study triggers of conflict escalation and counterfactual peacekeeping."
+  domains: ["Politics"]
+  tags: ["International Relations", "Conflict"]
+  paper: "https://arxiv.org/abs/2311.17227"
+  code: "https://github.com/agiresearch/WarAgent"
+  github_repo: "agiresearch/WarAgent"
+
+- id: "tornberg-2023-social-media-feeds"
+  title: "Simulating Social Media Using Large Language Models to Evaluate Alternative News Feed Algorithms"
+  authors: "Petter Törnberg, Diliara Valeeva, Justus Uitermark, Christopher Bail (University of Amsterdam / Duke)"
+  venue: "arXiv"
+  year: 2023
+  date: "2023-10"
+  subsection: "sociology"
+  takeaway: "Populates simulated social media platforms with ANES-grounded LLM personas to test alternative ranking feeds, showing that bridging algorithms highlighting cross-partisan likes reduce toxicity and foster constructive debate."
+  domains: ["Sociology", "Politics"]
+  tags: ["News Feeds", "Bridging Algorithms", "Polarization"]
+  paper: "https://arxiv.org/abs/2310.05984"
+
+- id: "gao-2023-s3"
+  title: "S3: Social-network Simulation System with Large Language Model-Empowered Agents"
+  authors: "Chen Gao, Xiaochong Lan, Zhihong Lu, Yong Li et al."
+  venue: "arXiv"
+  year: 2023
+  date: "2023-07"
+  subsection: "sociology"
+  takeaway: "Simulates individual emotion, attitude, and repost dynamics as Markov processes grounded in real social media events (nuclear energy, gender issues), validating both micro and population-level diffusion."
+  domains: ["Sociology"]
+  tags: ["Social Network", "Diffusion"]
+  paper: "https://arxiv.org/abs/2307.14984"
+
+- id: "williams-2023-epidemic"
+  title: "Epidemic Modeling with Generative Agents"
+  authors: "Ross Williams, Niyousha Hosseinichimeh, Aritra Majumdar, Navid Ghaffarzadegan (Virginia Tech)"
+  venue: "arXiv"
+  year: 2023
+  date: "2023-07"
+  subsection: "sociology"
+  takeaway: "Couples compartmental epidemic dynamics with LLM-driven individual decision-making, reproducing realistic self-isolation, quarantine compliance, multi-wave infection trajectories, and epidemic curve flattening."
+  domains: ["Sociology", "Clinical"]
+  tags: ["Epidemiology", "Public Health", "GABM"]
+  paper: "https://arxiv.org/abs/2307.04986"
+
+- id: "dillion-2023-replace-participants"
+  title: "Can AI language models replace human participants?"
+  authors: "Danica Dillion, Niket Tandon, Yuling Gu, Kurt Gray (UNC Chapel Hill / AllenAI)"
+  venue: "Trends in Cognitive Sciences'23"
+  year: 2023
+  date: "2023-07"
+  subsection: "psychology"
+  takeaway: "Evaluates moral and psychological judgment alignment between LLMs and human subjects, presenting a theoretical framework for when silicon participants can assist piloting versus where human validation remains indispensable."
+  domains: ["Psychology"]
+  tags: ["Silicon Participants", "Moral Judgment", "Methodology"]
+  paper: "https://doi.org/10.1016/j.tics.2023.04.008"
+
+- id: "binz-2023-cognitive-psychology"
+  title: "Using cognitive psychology to understand GPT-3"
+  authors: "Marcel Binz, Eric Schulz (Max Planck Institute for Biological Cybernetics)"
+  venue: "PNAS'23"
+  year: 2023
+  date: "2023-02"
+  subsection: "psychology"
+  takeaway: "Pioneers applying canonical cognitive psychology experiments—decision-making, information search, deliberation, and causal reasoning—to LLMs, uncovering human-like heuristic biases alongside brittle causal inference and absent directed exploration."
+  domains: ["Psychology"]
+  tags: ["Cognitive Psychology", "Decision-Making", "Cognitive Biases"]
+  paper: "https://arxiv.org/abs/2206.14576"
+
+- id: "horton-2023-homo-silicus"
+  title: "Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?"
+  authors: "John J. Horton, Apostolos Filippas, Benjamin S. Manning (MIT / NBER)"
+  venue: "NBER'23"
+  year: 2023
+  date: "2023-01"
+  subsection: "economics"
+  takeaway: "Introduces 'Homo silicus'—endowing LLMs with budgets, preferences, and information to replicate classic behavioral economics experiments (Charness-Rabin, Kahneman-Knetsch-Thaler, status-quo bias)."
+  domains: ["Economics"]
+  tags: ["Behavioral Economics", "Homo Silicus"]
+  paper: "https://arxiv.org/abs/2301.07543"
+
+- id: "cicero-2022-diplomacy"
+  title: "Human-level play in the game of Diplomacy by combining language models with strategic reasoning"
+  authors: "Meta Fundamental AI Research Diplomacy Team (FAIR) (Anton Bakhtin, Noam Brown, Emily Dinan, Adam Lerer et al.)"
+  venue: "Science'22"
+  year: 2022
+  date: "2022-12"
+  subsection: "politics"
+  takeaway: "Presents Cicero, combining strategic planning and RL with controllable natural-language dialogue to infer intents and negotiate alliances across 40 anonymous 7-player online Diplomacy games, ranking in the top 10% of human players."
+  domains: ["Politics", "Economics"]
+  tags: ["Diplomacy", "Negotiation", "Strategic Reasoning"]
+  paper: "https://doi.org/10.1126/science.ade9097"
+  code: "https://github.com/facebookresearch/diplomacy_cicero"
+  github_repo: "facebookresearch/diplomacy_cicero"
+
+- id: "park-2022-social-simulacra"
+  title: "Social Simulacra: Creating Populated Prototypes for Social Computing Systems"
+  authors: "Joon Sung Park, Lindsay Popowski, Carrie J. Cai, Michael S. Bernstein et al."
+  venue: "UIST'22"
+  year: 2022
+  date: "2022-08"
+  subsection: "sociology"
+  takeaway: "Generates thousands of simulated community personas and posts from a designer's community rules to stress-test moderation policies and antisocial edge cases before deployment."
+  domains: ["Sociology", "Org & Edu"]
+  tags: ["Community Design", "Prototyping"]
+  paper: "https://arxiv.org/abs/2208.04024"
+
+- id: "ai-economist-2022"
+  title: "The AI Economist: Taxation policy design via two-level deep multiagent reinforcement learning"
+  authors: "Stephan Zheng, Alexander Trott, Sunil Srinivasa, David C. Parkes, Richard Socher (Salesforce Research / Harvard)"
+  venue: "Science Advances'22"
+  year: 2022
+  date: "2022-05"
+  subsection: "economics"
+  takeaway: "Pioneers two-level deep multi-agent RL where worker agents and a social planner co-adapt in a spatial economy, discovering tax schedules that improve equality-productivity trade-offs over theoretical baselines despite emergent tax gaming."
+  domains: ["Economics", "Politics"]
+  tags: ["Taxation Policy", "Mechanism Design", "Two-Level RL"]
+  paper: "https://arxiv.org/abs/2108.02755"
+  code: "https://github.com/salesforce/ai-economist"
+  github_repo: "salesforce/ai-economist"

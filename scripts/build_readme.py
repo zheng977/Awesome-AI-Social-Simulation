@@ -7,6 +7,7 @@ import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 try:
     import yaml
@@ -27,51 +28,139 @@ def load_yaml(path: Path):
         return yaml.safe_load(fh)
 
 
-def sort_entries(entries: list[dict]) -> list[dict]:
-    return sorted(entries, key=lambda x: (x["date"], x["title"].lower()), reverse=True)
+def escape_pipe(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ").strip()
 
 
-def format_resources(item: dict, primary_url: str) -> str:
+def badge_escape(text: str) -> str:
+    return quote(text.replace("-", "--").replace("_", "__"), safe="'")
+
+
+def venue_badge(venue: str, year: int) -> str:
+    v_lower = venue.lower()
+    if "nature" in v_lower or "science" in v_lower:
+        color = "8A2BE2"
+    elif "open-source" in v_lower:
+        color = "0e8a16"
+    elif "arxiv" in v_lower:
+        color = "b31b1b"
+    elif year >= 2026:
+        color = "2ea44f"
+    elif year == 2025:
+        color = "1f883d"
+    elif year == 2024:
+        color = "0969da"
+    else:
+        color = "57606a"
+    label = badge_escape(venue)
+    return f"![{venue}](https://img.shields.io/badge/{label}-{color}?style=flat-square)"
+
+
+def stars_badge(github_repo: str) -> str:
+    return (
+        f"[![Stars](https://img.shields.io/github/stars/{github_repo}"
+        f"?style=social)](https://github.com/{github_repo})"
+    )
+
+
+def format_resources(item: dict) -> str:
     links: list[str] = []
-    if item.get("paper") and item["paper"] != primary_url:
+    if item.get("paper"):
         links.append(f"[Paper]({item['paper']})")
-    if item.get("code") and item["code"] != primary_url:
+    if item.get("code"):
         links.append(f"[Code]({item['code']})")
     if item.get("model"):
         links.append(f"[Model]({item['model']})")
     if item.get("data"):
         links.append(f"[Data]({item['data']})")
-    if item.get("project") and item["project"] != primary_url:
+    if item.get("project"):
         links.append(f"[Project]({item['project']})")
-    return " · ".join(links)
+    return " · ".join(links) if links else "-"
 
 
-def format_entry(item: dict, big_labels: dict[str, str]) -> str:
-    primary_url = item.get("paper") or item.get("code") or item.get("project")
-    # Deduplicated big-category labels in order
+def format_labels_bullets(item: dict, big_labels: dict[str, str]) -> str:
     seen: list[str] = []
     for c in item["categories"]:
-        big_id = c.split("/", 1)[0]
-        lbl = big_labels[big_id]
+        lbl = big_labels[c.split("/", 1)[0]]
         if lbl not in seen:
             seen.append(lbl)
-    label_str = " ".join(f"`{lbl}`" for lbl in seen)
+    return "<br/>".join(f"• {lbl}" for lbl in seen)
 
-    meta_parts = [f"*{item['venue']}, {item['date']}*", label_str]
-    res_str = format_resources(item, primary_url)
-    if res_str:
-        meta_parts.append(res_str)
 
-    header = f"- **[{item['title']}]({primary_url})** · " + " · ".join(meta_parts)
+def format_labels_inline(item: dict, big_labels: dict[str, str]) -> str:
+    seen: list[str] = []
+    for c in item["categories"]:
+        lbl = big_labels[c.split("/", 1)[0]]
+        if lbl not in seen:
+            seen.append(lbl)
+    return " ".join(f"`{lbl}`" for lbl in seen)
 
-    extra = []
-    if item.get("scale") and item.get("environment"):
-        extra.append(f"*{item['scale']} / {item['environment']}*")
-    authors = item["authors"].rstrip(".")
-    detail = f"{authors}. {item['takeaway']}"
-    if extra:
-        detail = f"{extra[0]} — {detail}"
-    return f"{header}\n  <br/><sub>{detail}</sub>"
+
+def sort_entries(entries: list[dict]) -> list[dict]:
+    return sorted(entries, key=lambda x: (x["date"], x["title"].lower()), reverse=True)
+
+
+def format_contributions(item: dict) -> str:
+    pts = item.get("contributions") or []
+    if pts:
+        return "<br/>".join(f"{i}. {escape_pipe(p)}" for i, p in enumerate(pts, start=1))
+    return escape_pipe(item.get("takeaway", ""))
+
+
+def render_standard_table(entries: list[dict], big_labels: dict[str, str]) -> list[str]:
+    lines = [
+        "| Paper / Project | Key Contributions | Categories | Date | Resources |",
+        "| :--- | :--- | :--- | :---: | :---: |",
+    ]
+    for item in sort_entries(entries):
+        badges = [venue_badge(item["venue"], int(item["year"]))]
+        if item.get("github_repo"):
+            badges.append(stars_badge(item["github_repo"]))
+        badge_line = " ".join(badges)
+        primary_url = item.get("paper") or item.get("code") or item.get("project")
+        aff = escape_pipe(item.get("affiliation", ""))
+        aff_part = f"<br/><sub>{aff}</sub>" if aff else ""
+        title_cell = (
+            f"{badge_line}<br/>"
+            f"**[{escape_pipe(item['title'])}]({primary_url})**"
+            f"{aff_part}"
+        )
+        contrib_cell = format_contributions(item)
+        labels_cell = format_labels_bullets(item, big_labels)
+        date_cell = f"`{item['date']}`"
+        res_cell = format_resources(item)
+        lines.append(f"| {title_cell} | {contrib_cell} | {labels_cell} | {date_cell} | {res_cell} |")
+    return lines
+
+
+def render_infra_table(entries: list[dict], big_labels: dict[str, str]) -> list[str]:
+    lines = [
+        "| Platform & Venue | Key Contributions | Scale & Categories | Date | Resources |",
+        "| :--- | :--- | :--- | :---: | :---: |",
+    ]
+    for item in sort_entries(entries):
+        badges = [venue_badge(item["venue"], int(item["year"]))]
+        if item.get("github_repo"):
+            badges.append(stars_badge(item["github_repo"]))
+        badge_line = " ".join(badges)
+        primary_url = item.get("code") or item.get("paper") or item.get("project")
+        aff = escape_pipe(item.get("affiliation", ""))
+        aff_part = f"<br/><sub>{aff}</sub>" if aff else ""
+        title_cell = (
+            f"{badge_line}<br/>"
+            f"**[{escape_pipe(item['title'])}]({primary_url})**"
+            f"{aff_part}"
+        )
+        contrib_cell = format_contributions(item)
+        labels_str = format_labels_bullets(item, big_labels)
+        if item.get("scale") and item.get("environment"):
+            scale_cell = f"**{escape_pipe(item['scale'])}**<br/><sub>{escape_pipe(item['environment'])}</sub><br/>{labels_str}"
+        else:
+            scale_cell = labels_str
+        date_cell = f"`{item['date']}`"
+        res_cell = format_resources(item)
+        lines.append(f"| {title_cell} | {contrib_cell} | {scale_cell} | {date_cell} | {res_cell} |")
+    return lines
 
 
 def build_readme() -> str:
@@ -82,7 +171,6 @@ def build_readme() -> str:
 
     big_labels = {cat["id"]: cat["label"] for cat in categories}
 
-    # Index papers into every category/subcategory they belong to
     by_sub: dict[str, list[dict]] = defaultdict(list)
     by_big_ids: dict[str, set[str]] = defaultdict(set)
     by_year: dict[int, list[dict]] = defaultdict(list)
@@ -120,7 +208,7 @@ def build_readme() -> str:
     out.append(f"- [Chronological Index](#sec-by-year) ({len(papers)})")
     out.append("")
 
-    # Independent Category Indexes
+    # Independent Category Indexes (Table Layout)
     for idx, cat in enumerate(categories, start=1):
         out.extend(
             [
@@ -140,7 +228,7 @@ def build_readme() -> str:
 
         for sub in cat["subcategories"]:
             key = f"{cat['id']}/{sub['id']}"
-            entries = sort_entries(by_sub[key])
+            entries = by_sub[key]
             if not entries:
                 continue
             out.extend(
@@ -150,8 +238,10 @@ def build_readme() -> str:
                     "",
                 ]
             )
-            for item in entries:
-                out.append(format_entry(item, big_labels))
+            if cat["id"] == "infra":
+                out.extend(render_infra_table(entries, big_labels))
+            else:
+                out.extend(render_standard_table(entries, big_labels))
             out.append("")
 
     # Chronological Index (collapsible)
@@ -172,12 +262,7 @@ def build_readme() -> str:
         out.append(f"#### {yr} ({len(entries)})")
         for it in entries:
             link = it.get("paper") or it.get("code") or it.get("project")
-            seen = []
-            for c in it["categories"]:
-                lbl = big_labels[c.split("/", 1)[0]]
-                if lbl not in seen:
-                    seen.append(lbl)
-            tags = " ".join(f"`{lbl}`" for lbl in seen)
+            tags = format_labels_inline(it, big_labels)
             out.append(f"- `{it['date']}` [{it['title']}]({link}) ({it['venue']}) {tags}")
         out.append("")
     out.extend(["</details>", ""])

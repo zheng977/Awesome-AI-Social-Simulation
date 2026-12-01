@@ -23,7 +23,7 @@ DATE_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 URL_RE = re.compile(r"^https?://\S+$")
 GITHUB_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
-REQUIRED_FIELDS = ["id", "title", "authors", "venue", "year", "date", "categories", "takeaway"]
+REQUIRED_FIELDS = ["id", "title", "affiliation", "venue", "year", "date", "categories", "contributions"]
 OPTIONAL_URLS = ["paper", "code", "project", "model", "data"]
 
 

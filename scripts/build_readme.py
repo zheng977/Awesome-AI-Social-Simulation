@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate README.md deterministically from data/*.yaml."""
+"""Generate README.md deterministically from data/taxonomy.yaml and data/papers.yaml."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
-from urllib.parse import quote
 
 try:
     import yaml
@@ -28,131 +27,73 @@ def load_yaml(path: Path):
         return yaml.safe_load(fh)
 
 
-def escape_pipe(text: str) -> str:
-    return text.replace("|", "\\|").replace("\n", " ").strip()
+def sort_entries(entries: list[dict]) -> list[dict]:
+    return sorted(entries, key=lambda x: (x["date"], x["title"].lower()), reverse=True)
 
 
-def badge_escape(text: str) -> str:
-    return quote(text.replace("-", "--").replace("_", "__"), safe="'")
-
-
-def venue_badge(venue: str, year: int) -> str:
-    v_lower = venue.lower()
-    if "nature" in v_lower or "science" in v_lower:
-        color = "8A2BE2"
-    elif "open-source" in v_lower:
-        color = "0e8a16"
-    elif "arxiv" in v_lower:
-        color = "b31b1b"
-    elif year >= 2026:
-        color = "2ea44f"
-    elif year == 2025:
-        color = "1f883d"
-    elif year == 2024:
-        color = "0969da"
-    else:
-        color = "57606a"
-    label = badge_escape(venue)
-    return f"![{venue}](https://img.shields.io/badge/{label}-{color}?style=flat-square)"
-
-
-def stars_badge(github_repo: str) -> str:
-    return (
-        f"[![Stars](https://img.shields.io/github/stars/{github_repo}"
-        f"?style=social)](https://github.com/{github_repo})"
-    )
-
-
-def format_resources(item: dict) -> str:
+def format_resources(item: dict, primary_url: str) -> str:
     links: list[str] = []
-    if item.get("paper"):
+    if item.get("paper") and item["paper"] != primary_url:
         links.append(f"[Paper]({item['paper']})")
-    if item.get("code"):
+    if item.get("code") and item["code"] != primary_url:
         links.append(f"[Code]({item['code']})")
     if item.get("model"):
         links.append(f"[Model]({item['model']})")
     if item.get("data"):
         links.append(f"[Data]({item['data']})")
-    if item.get("project"):
+    if item.get("project") and item["project"] != primary_url:
         links.append(f"[Project]({item['project']})")
-    return " · ".join(links) if links else "-"
+    return " · ".join(links)
 
 
-def format_domain_tags(item: dict) -> str:
-    domains = [d for d in item.get("domains", []) if d != "General"]
-    domain_str = " ".join(f"`{d}`" for d in domains) if domains else "`General`"
-    tags = item.get("tags", [])[:2]
-    tag_str = " · ".join(escape_pipe(t) for t in tags)
-    return f"{domain_str}<br/><sub>{tag_str}</sub>" if tag_str else domain_str
+def format_entry(item: dict, big_labels: dict[str, str]) -> str:
+    primary_url = item.get("paper") or item.get("code") or item.get("project")
+    # Deduplicated big-category labels in order
+    seen: list[str] = []
+    for c in item["categories"]:
+        big_id = c.split("/", 1)[0]
+        lbl = big_labels[big_id]
+        if lbl not in seen:
+            seen.append(lbl)
+    label_str = " ".join(f"`{lbl}`" for lbl in seen)
 
+    meta_parts = [f"*{item['venue']}, {item['date']}*", label_str]
+    res_str = format_resources(item, primary_url)
+    if res_str:
+        meta_parts.append(res_str)
 
-def sort_entries(entries: list[dict]) -> list[dict]:
-    return sorted(entries, key=lambda x: (x["date"], x["title"].lower()), reverse=True)
+    header = f"- **[{item['title']}]({primary_url})** · " + " · ".join(meta_parts)
 
-
-def render_standard_table(entries: list[dict]) -> list[str]:
-    lines = [
-        "| Paper / Project | Core Takeaway | Domain & Focus | Date | Resources |",
-        "| :--- | :--- | :---: | :---: | :---: |",
-    ]
-    for item in sort_entries(entries):
-        badges = [venue_badge(item["venue"], int(item["year"]))]
-        if item.get("github_repo"):
-            badges.append(stars_badge(item["github_repo"]))
-        badge_line = " ".join(badges)
-        primary_url = item.get("paper") or item.get("code") or item.get("project")
-        title_cell = (
-            f"{badge_line}<br/>"
-            f"**[{escape_pipe(item['title'])}]({primary_url})**<br/>"
-            f"<sub>{escape_pipe(item['authors'])}</sub>"
-        )
-        takeaway_cell = escape_pipe(item["takeaway"])
-        tags_cell = format_domain_tags(item)
-        date_cell = f"`{item['date']}`"
-        res_cell = format_resources(item)
-        lines.append(f"| {title_cell} | {takeaway_cell} | {tags_cell} | {date_cell} | {res_cell} |")
-    return lines
-
-
-def render_platform_table(entries: list[dict]) -> list[str]:
-    lines = [
-        "| Platform & Venue | Core Capabilities | Scale & Environment | Date | Resources |",
-        "| :--- | :--- | :---: | :---: | :---: |",
-    ]
-    for item in sort_entries(entries):
-        badges = [venue_badge(item["venue"], int(item["year"]))]
-        if item.get("github_repo"):
-            badges.append(stars_badge(item["github_repo"]))
-        badge_line = " ".join(badges)
-        primary_url = item.get("code") or item.get("paper") or item.get("project")
-        title_cell = (
-            f"{badge_line}<br/>"
-            f"**[{escape_pipe(item['title'])}]({primary_url})**<br/>"
-            f"<sub>{escape_pipe(item['authors'])}</sub>"
-        )
-        takeaway_cell = escape_pipe(item["takeaway"])
-        scale_cell = f"**{escape_pipe(item['scale'])}**<br/><sub>{escape_pipe(item['environment'])}</sub>"
-        date_cell = f"`{item['date']}`"
-        res_cell = format_resources(item)
-        lines.append(f"| {title_cell} | {takeaway_cell} | {scale_cell} | {date_cell} | {res_cell} |")
-    return lines
+    extra = []
+    if item.get("scale") and item.get("environment"):
+        extra.append(f"*{item['scale']} / {item['environment']}*")
+    authors = item["authors"].rstrip(".")
+    detail = f"{authors}. {item['takeaway']}"
+    if extra:
+        detail = f"{extra[0]} — {detail}"
+    return f"{header}\n  <br/><sub>{detail}</sub>"
 
 
 def build_readme() -> str:
     taxonomy = load_yaml(DATA_DIR / "taxonomy.yaml")
     repo = taxonomy["repo"]
-    sections = taxonomy["sections"]
+    categories = taxonomy["categories"]
+    papers = load_yaml(DATA_DIR / "papers.yaml") or []
 
-    section_entries: dict[str, list[dict]] = {}
-    all_entries: list[tuple[dict, dict]] = []
+    big_labels = {cat["id"]: cat["label"] for cat in categories}
 
-    for sec in sections:
-        entries = load_yaml(DATA_DIR / sec["file"]) or []
-        section_entries[sec["id"]] = entries
-        for item in entries:
-            all_entries.append((sec, item))
+    # Index papers into every category/subcategory they belong to
+    by_sub: dict[str, list[dict]] = defaultdict(list)
+    by_big_ids: dict[str, set[str]] = defaultdict(set)
+    by_year: dict[int, list[dict]] = defaultdict(list)
 
-    total_count = len(all_entries)
+    for p in papers:
+        by_year[int(p["year"])].append(p)
+        for c in p["categories"]:
+            big_id = c.split("/", 1)[0]
+            by_big_ids[big_id].add(p["id"])
+            by_sub[c].append(p)
+
     out: list[str] = []
 
     # Header
@@ -160,103 +101,92 @@ def build_readme() -> str:
         [
             f"# {repo['title']} [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
             "",
-            f"{repo['subtitle']} ({total_count} entries.)",
+            f"{repo['subtitle']} ({len(papers)} unique works.)",
             "",
-            "This list covers behavioral foundation models, multi-agent simulation engines, applications across social science disciplines (sociology, economics, psychology, political science, education, and healthcare), evaluation benchmarks, and studies on reliability and failure modes.",
+            "Each paper is tagged with 1–3 contribution categories (`Survey`, `Training`, `Infra`, `Dataset`, `Evaluation`, `Domain`, `Failure`) based on its original abstract and indexed independently under every category it contributes to.",
             "",
         ]
     )
 
     # Table of Contents
     out.extend(["## Contents", ""])
-    out.append("- [Index by Discipline & Year](#sec-cross-index)")
-    for idx, sec in enumerate(sections, start=1):
-        heading = f"{idx}. {sec['title']}"
-        anchor = f"sec-{sec['id']}"
-        count = len(section_entries[sec["id"]])
-        out.append(f"- [{heading}](#{anchor}) ({count})")
-        for sub in sec.get("subsections", []):
-            sub_count = sum(1 for x in section_entries[sec["id"]] if x.get("subsection") == sub["id"])
-            sub_anchor = f"sec-{sec['id']}-{sub['id']}"
-            out.append(f"  - [{sub['title']}](#{sub_anchor}) ({sub_count})")
+    for idx, cat in enumerate(categories, start=1):
+        count = len(by_big_ids[cat["id"]])
+        out.append(f"- [{idx}. {cat['label']}: {cat['title']}](#cat-{cat['id']}) ({count})")
+        for sub in cat["subcategories"]:
+            key = f"{cat['id']}/{sub['id']}"
+            sub_count = len(by_sub[key])
+            out.append(f"  - [{sub['title']}](#cat-{cat['id']}-{sub['id']}) ({sub_count})")
+    out.append(f"- [Chronological Index](#sec-by-year) ({len(papers)})")
     out.append("")
 
-    # Cross-index by Social Science Domain & Year
+    # Independent Category Indexes
+    for idx, cat in enumerate(categories, start=1):
+        out.extend(
+            [
+                "---",
+                "",
+                f'<a id="cat-{cat["id"]}"></a>',
+                f"## {idx}. {cat['label']}: {cat['title']}",
+                "",
+                cat["description"],
+                "",
+                "**Key Challenges**",
+            ]
+        )
+        for ch in cat.get("challenges", []):
+            out.append(f"- {ch}")
+        out.append("")
+
+        for sub in cat["subcategories"]:
+            key = f"{cat['id']}/{sub['id']}"
+            entries = sort_entries(by_sub[key])
+            if not entries:
+                continue
+            out.extend(
+                [
+                    f'<a id="cat-{cat["id"]}-{sub["id"]}"></a>',
+                    f"### {sub['title']} ({len(entries)})",
+                    "",
+                ]
+            )
+            for item in entries:
+                out.append(format_entry(item, big_labels))
+            out.append("")
+
+    # Chronological Index (collapsible)
     out.extend(
         [
             "---",
             "",
-            '<a id="sec-cross-index"></a>',
-            "## Index by Discipline & Year",
+            '<a id="sec-by-year"></a>',
+            "## Chronological Index",
+            "",
+            "<details>",
+            f"<summary>Browse all {len(papers)} unique papers by year</summary>",
             "",
         ]
     )
-
-    by_domain: dict[str, list[dict]] = defaultdict(list)
-    by_year: dict[int, list[dict]] = defaultdict(list)
-    for _, item in all_entries:
-        for dom in item["domains"]:
-            by_domain[dom].append(item)
-        by_year[int(item["year"])].append(item)
-
-    out.append("<details>")
-    out.append("<summary>By Discipline</summary>")
-    out.append("")
-    for dom in taxonomy["social_science_domains"]:
-        items = sort_entries(by_domain[dom])
-        if not items:
-            continue
-        out.append(f"#### {dom} ({len(items)})")
-        for it in items:
-            link = it.get("paper") or it.get("code") or it.get("project")
-            out.append(f"- `{it['date']}` [{it['title']}]({link}) ({it['venue']})")
-        out.append("")
-    out.append("</details>")
-    out.append("")
-
-    out.append("<details>")
-    out.append("<summary>By Year</summary>")
-    out.append("")
     for yr in sorted(by_year.keys(), reverse=True):
-        items = sort_entries(by_year[yr])
-        out.append(f"#### {yr} ({len(items)})")
-        for it in items:
+        entries = sort_entries(by_year[yr])
+        out.append(f"#### {yr} ({len(entries)})")
+        for it in entries:
             link = it.get("paper") or it.get("code") or it.get("project")
-            out.append(f"- `{it['date']}` [{it['title']}]({link}) ({it['venue']})")
+            seen = []
+            for c in it["categories"]:
+                lbl = big_labels[c.split("/", 1)[0]]
+                if lbl not in seen:
+                    seen.append(lbl)
+            tags = " ".join(f"`{lbl}`" for lbl in seen)
+            out.append(f"- `{it['date']}` [{it['title']}]({link}) ({it['venue']}) {tags}")
         out.append("")
-    out.append("</details>")
-    out.append("")
-
-    # Main sections
-    for idx, sec in enumerate(sections, start=1):
-        heading = f"{idx}. {sec['title']}"
-        out.extend(["---", "", f'<a id="sec-{sec["id"]}"></a>', f"## {heading}", "", sec["description"], ""])
-        entries = section_entries[sec["id"]]
-        subsections = sec.get("subsections", [])
-
-        if subsections:
-            for sub in subsections:
-                sub_entries = [x for x in entries if x.get("subsection") == sub["id"]]
-                if not sub_entries:
-                    continue
-                out.extend([f'<a id="sec-{sec["id"]}-{sub["id"]}"></a>', f"### {sub['title']}", ""])
-                if sec["layout"] == "platform":
-                    out.extend(render_platform_table(sub_entries))
-                else:
-                    out.extend(render_standard_table(sub_entries))
-                out.append("")
-        else:
-            if sec["layout"] == "platform":
-                out.extend(render_platform_table(entries))
-            else:
-                out.extend(render_standard_table(entries))
-            out.append("")
+    out.extend(["</details>", ""])
 
     return "\n".join(out)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build README.md from data/*.yaml")
+    parser = argparse.ArgumentParser(description="Build README.md from data/papers.yaml")
     parser.add_argument(
         "--check",
         action="store_true",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate all YAML data files in data/ against data/taxonomy.yaml."""
+"""Validate data/papers.yaml against data/taxonomy.yaml."""
 
 from __future__ import annotations
 
@@ -23,19 +23,8 @@ DATE_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 URL_RE = re.compile(r"^https?://\S+$")
 GITHUB_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
-REQUIRED_COMMON = [
-    "id",
-    "title",
-    "authors",
-    "venue",
-    "year",
-    "date",
-    "takeaway",
-    "domains",
-    "tags",
-    "paper",
-]
-OPTIONAL_URLS = ["code", "project", "model", "data"]
+REQUIRED_FIELDS = ["id", "title", "authors", "venue", "year", "date", "categories", "takeaway"]
+OPTIONAL_URLS = ["paper", "code", "project", "model", "data"]
 
 
 def load_yaml(path: Path):
@@ -45,82 +34,62 @@ def load_yaml(path: Path):
 
 def main() -> int:
     taxonomy_path = DATA_DIR / "taxonomy.yaml"
-    if not taxonomy_path.exists():
-        print(f"ERROR: Missing {taxonomy_path}", file=sys.stderr)
+    papers_path = DATA_DIR / "papers.yaml"
+    if not taxonomy_path.exists() or not papers_path.exists():
+        print("ERROR: Missing data/taxonomy.yaml or data/papers.yaml", file=sys.stderr)
         return 1
 
     taxonomy = load_yaml(taxonomy_path)
-    valid_domains = set(taxonomy["social_science_domains"])
+    valid_cats: set[str] = set()
+    for cat in taxonomy["categories"]:
+        for sub in cat["subcategories"]:
+            valid_cats.add(f"{cat['id']}/{sub['id']}")
 
+    entries = load_yaml(papers_path) or []
     errors: list[str] = []
     seen_ids: set[str] = set()
-    total_entries = 0
 
-    for section in taxonomy["sections"]:
-        sec_file = DATA_DIR / section["file"]
-        if not sec_file.exists():
-            errors.append(f"Missing section data file: {sec_file}")
-            continue
+    for idx, item in enumerate(entries, start=1):
+        loc = f"papers.yaml[#{idx} id={item.get('id', '?')}]"
 
-        entries = load_yaml(sec_file) or []
-        if not isinstance(entries, list):
-            errors.append(f"{section['file']}: expected a YAML list of entries")
-            continue
+        for field in REQUIRED_FIELDS:
+            if field not in item or item[field] in (None, "", []):
+                errors.append(f"{loc}: missing required field '{field}'")
 
-        subsections = section.get("subsections", [])
-        valid_subsections = {sub["id"] for sub in subsections}
+        if not (item.get("paper") or item.get("code") or item.get("project")):
+            errors.append(f"{loc}: entry needs at least one of paper/code/project")
 
-        for idx, item in enumerate(entries, start=1):
-            total_entries += 1
-            loc = f"{section['file']}[#{idx} id={item.get('id', '?')}]"
+        entry_id = item.get("id")
+        if isinstance(entry_id, str):
+            if entry_id in seen_ids:
+                errors.append(f"{loc}: duplicate entry id '{entry_id}'")
+            seen_ids.add(entry_id)
 
-            for field in REQUIRED_COMMON:
-                if field == "paper" and section.get("layout") == "platform":
-                    if not (item.get("paper") or item.get("code") or item.get("project")):
-                        errors.append(
-                            f"{loc}: platform entry needs at least one of paper/code/project"
-                        )
-                    continue
-                if field not in item or item[field] in (None, "", []):
-                    errors.append(f"{loc}: missing required field '{field}'")
+        date_val = str(item.get("date", ""))
+        if not DATE_RE.match(date_val):
+            errors.append(f"{loc}: invalid date '{date_val}' (expected YYYY-MM)")
 
-            entry_id = item.get("id")
-            if isinstance(entry_id, str):
-                if entry_id in seen_ids:
-                    errors.append(f"{loc}: duplicate entry id '{entry_id}'")
-                seen_ids.add(entry_id)
+        if not isinstance(item.get("year"), int):
+            errors.append(f"{loc}: 'year' must be an integer")
 
-            date_val = str(item.get("date", ""))
-            if not DATE_RE.match(date_val):
-                errors.append(f"{loc}: invalid date '{date_val}' (expected YYYY-MM)")
+        cats = item.get("categories", [])
+        if not isinstance(cats, list) or not (1 <= len(cats) <= 3):
+            errors.append(f"{loc}: 'categories' must be a list of 1 to 3 valid category paths")
+        else:
+            if len(cats) != len(set(cats)):
+                errors.append(f"{loc}: duplicate entries in 'categories'")
+            for c in cats:
+                if c not in valid_cats:
+                    errors.append(f"{loc}: unknown category '{c}'")
 
-            if not isinstance(item.get("year"), int):
-                errors.append(f"{loc}: 'year' must be an integer")
+        for url_field in OPTIONAL_URLS:
+            val = item.get(url_field)
+            if val and not URL_RE.match(str(val)):
+                errors.append(f"{loc}: invalid URL in '{url_field}': {val}")
 
-            if valid_subsections:
-                sub = item.get("subsection")
-                if sub not in valid_subsections:
-                    errors.append(
-                        f"{loc}: invalid subsection '{sub}' (valid: {sorted(valid_subsections)})"
-                    )
-
-            if section.get("layout") == "platform":
-                for pfield in ("scale", "environment"):
-                    if not item.get(pfield):
-                        errors.append(f"{loc}: platform entry missing '{pfield}'")
-
-            for domain in item.get("domains", []):
-                if domain not in valid_domains:
-                    errors.append(f"{loc}: unknown domain '{domain}'")
-
-            for url_field in ["paper", *OPTIONAL_URLS]:
-                val = item.get(url_field)
-                if val and not URL_RE.match(str(val)):
-                    errors.append(f"{loc}: invalid URL in '{url_field}': {val}")
-
-            gh_repo = item.get("github_repo")
-            if gh_repo and not GITHUB_SLUG_RE.match(str(gh_repo)):
-                errors.append(f"{loc}: invalid github_repo slug '{gh_repo}'")
+        gh_repo = item.get("github_repo")
+        if gh_repo and not GITHUB_SLUG_RE.match(str(gh_repo)):
+            errors.append(f"{loc}: invalid github_repo slug '{gh_repo}'")
 
     if errors:
         print(f"Validation FAILED with {len(errors)} error(s):", file=sys.stderr)
@@ -128,7 +97,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"Validation PASSED: {total_entries} entries across {len(taxonomy['sections'])} sections.")
+    print(f"Validation PASSED: {len(entries)} papers across {len(taxonomy['categories'])} categories.")
     return 0
 
 

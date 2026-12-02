@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate README.md deterministically from data/taxonomy.yaml and data/papers.yaml."""
+"""Generate README.md (navigation hub) and docs/*.md (per-category pages) from data/*.yaml."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ except ImportError as exc:
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 ASSETS_DIR = ROOT / "assets"
+DOCS_DIR = ROOT / "docs"
 README_PATH = ROOT / "README.md"
 
 
@@ -79,22 +80,28 @@ def format_resources(item: dict) -> str:
     return " · ".join(links) if links else "-"
 
 
-def format_labels_bullets(item: dict, big_labels: dict[str, str]) -> str:
-    seen: list[str] = []
+def format_labels_bullets(item: dict, big_labels: dict[str, str], link_docs: bool = True) -> str:
+    seen: list[tuple[str, str]] = []
+    seen_ids: set[str] = set()
     for c in item["categories"]:
-        lbl = big_labels[c.split("/", 1)[0]]
-        if lbl not in seen:
-            seen.append(lbl)
-    return "<br/>".join(f"• {lbl}" for lbl in seen)
+        big_id = c.split("/", 1)[0]
+        if big_id not in seen_ids:
+            seen_ids.add(big_id)
+            seen.append((big_id, big_labels[big_id]))
+    if link_docs:
+        return "<br/>".join(f"• [{lbl}]({bid}.md)" for bid, lbl in seen)
+    return "<br/>".join(f"• {lbl}" for _, lbl in seen)
 
 
 def format_labels_inline(item: dict, big_labels: dict[str, str]) -> str:
-    seen: list[str] = []
+    seen: list[tuple[str, str]] = []
+    seen_ids: set[str] = set()
     for c in item["categories"]:
-        lbl = big_labels[c.split("/", 1)[0]]
-        if lbl not in seen:
-            seen.append(lbl)
-    return " ".join(f"`{lbl}`" for lbl in seen)
+        big_id = c.split("/", 1)[0]
+        if big_id not in seen_ids:
+            seen_ids.add(big_id)
+            seen.append((big_id, big_labels[big_id]))
+    return " ".join(f"[`{lbl}`](docs/{bid}.md)" for bid, lbl in seen)
 
 
 def sort_entries(entries: list[dict]) -> list[dict]:
@@ -127,7 +134,7 @@ def render_standard_table(entries: list[dict], big_labels: dict[str, str]) -> li
             f"{aff_part}"
         )
         contrib_cell = format_contributions(item)
-        labels_cell = format_labels_bullets(item, big_labels)
+        labels_cell = format_labels_bullets(item, big_labels, link_docs=True)
         date_cell = f"`{item['date']}`"
         res_cell = format_resources(item)
         lines.append(f"| {title_cell} | {contrib_cell} | {labels_cell} | {date_cell} | {res_cell} |")
@@ -153,7 +160,7 @@ def render_infra_table(entries: list[dict], big_labels: dict[str, str]) -> list[
             f"{aff_part}"
         )
         contrib_cell = format_contributions(item)
-        labels_str = format_labels_bullets(item, big_labels)
+        labels_str = format_labels_bullets(item, big_labels, link_docs=True)
         if item.get("scale") and item.get("environment"):
             scale_cell = f"**{escape_pipe(item['scale'])}**<br/><sub>{escape_pipe(item['environment'])}</sub><br/>{labels_str}"
         else:
@@ -164,7 +171,76 @@ def render_infra_table(entries: list[dict], big_labels: dict[str, str]) -> list[
     return lines
 
 
-def build_readme() -> str:
+def build_category_page(
+    cat: dict,
+    categories: list[dict],
+    by_sub: dict[str, list[dict]],
+    by_big_ids: dict[str, set[str]],
+    big_labels: dict[str, str],
+) -> str:
+    # Top navigation bar across all category pages
+    nav_links = []
+    for c in categories:
+        if c["id"] == cat["id"]:
+            nav_links.append(f"**{c['label']}**")
+        else:
+            nav_links.append(f"[{c['label']}]({c['id']}.md)")
+    nav_bar = "[← Home](../README.md) &nbsp;|&nbsp; " + " · ".join(nav_links)
+
+    total_count = len(by_big_ids[cat["id"]])
+    out: list[str] = [
+        nav_bar,
+        "",
+        f"# {cat['label']}: {cat['title']} ({total_count})",
+        "",
+        cat["description"],
+        "",
+        "**Key Challenges**",
+    ]
+    for ch in cat.get("challenges", []):
+        out.append(f"- {ch}")
+    out.append("")
+
+    fig_path = ASSETS_DIR / f"taxonomy_{cat['id']}.jpg"
+    if fig_path.exists():
+        out.append(f"![{cat['label']} Taxonomy](../assets/taxonomy_{cat['id']}.jpg)")
+        out.append("")
+
+    # Subcategory quick jump
+    out.append("## Subcategories")
+    out.append("")
+    for sub in cat["subcategories"]:
+        key = f"{cat['id']}/{sub['id']}"
+        cnt = len(by_sub[key])
+        if cnt:
+            out.append(f"- [{sub['title']}](#{sub['id']}) ({cnt})")
+    out.append("")
+
+    for sub in cat["subcategories"]:
+        key = f"{cat['id']}/{sub['id']}"
+        entries = by_sub[key]
+        if not entries:
+            continue
+        out.extend(
+            [
+                "---",
+                "",
+                f'<a id="{sub["id"]}"></a>',
+                f"## {sub['title']} ({len(entries)})",
+                "",
+            ]
+        )
+        if cat["id"] == "infra":
+            out.extend(render_infra_table(entries, big_labels))
+        else:
+            out.extend(render_standard_table(entries, big_labels))
+        out.append("")
+
+    out.extend(["---", "", nav_bar, ""])
+    return "\n".join(out)
+
+
+def build_all() -> dict[Path, str]:
     taxonomy = load_yaml(DATA_DIR / "taxonomy.yaml")
     repo = taxonomy["repo"]
     categories = taxonomy["categories"]
@@ -183,33 +259,34 @@ def build_readme() -> str:
             by_big_ids[big_id].add(p["id"])
             by_sub[c].append(p)
 
-    out: list[str] = []
+    # 1. Build main README.md as a clean navigation hub
+    out: list[str] = [
+        f"# {repo['title']} [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
+        "",
+        f"{repo['subtitle']} ({len(papers)} unique works.)",
+        "",
+        "Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `Dataset`, `Evaluation`, `Domain`, `Failure`, `Survey`) based on its original paper and organized into independent category pages below.",
+        "",
+        "## Category Directory",
+        "",
+        "| # | Category | Subcategories | Works | Full List |",
+        "| :---: | :--- | :--- | :---: | :---: |",
+    ]
 
-    # Header
-    out.extend(
-        [
-            f"# {repo['title']} [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
-            "",
-            f"{repo['subtitle']} ({len(papers)} unique works.)",
-            "",
-            "Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `Dataset`, `Evaluation`, `Domain`, `Failure`, `Survey`) based on its original paper and indexed independently under every category it contributes to.",
-            "",
-        ]
-    )
-
-    # Table of Contents
-    out.extend(["## Contents", ""])
-    out.append(f"- [Chronological Index](#sec-by-year) ({len(papers)})")
     for idx, cat in enumerate(categories, start=1):
         count = len(by_big_ids[cat["id"]])
-        out.append(f"- [{idx}. {cat['label']}: {cat['title']}](#cat-{cat['id']}) ({count})")
-        for sub in cat["subcategories"]:
-            key = f"{cat['id']}/{sub['id']}"
-            sub_count = len(by_sub[key])
-            out.append(f"  - [{sub['title']}](#cat-{cat['id']}-{sub['id']}) ({sub_count})")
+        sub_links = " · ".join(
+            f"[{sub['title']}](docs/{cat['id']}.md#{sub['id']})"
+            for sub in cat["subcategories"]
+            if by_sub[f"{cat['id']}/{sub['id']}"]
+        )
+        out.append(
+            f"| {idx} | **[{cat['label']}](#cat-{cat['id']})**<br/><sub>{escape_pipe(cat['title'])}</sub> | "
+            f"{sub_links} | `{count}` | **[Browse →](docs/{cat['id']}.md)** |"
+        )
     out.append("")
 
-    # Chronological Index (collapsible, placed at top for quick browsing)
+    # Chronological Index (collapsible, right under directory)
     out.extend(
         [
             "---",
@@ -232,14 +309,15 @@ def build_readme() -> str:
         out.append("")
     out.extend(["</details>", ""])
 
-    # Independent Category Indexes (Table Layout + Category Figure)
+    # Visual Overview Cards for all 7 Categories (linking into docs/<id>.md)
     for idx, cat in enumerate(categories, start=1):
+        count = len(by_big_ids[cat["id"]])
         out.extend(
             [
                 "---",
                 "",
                 f'<a id="cat-{cat["id"]}"></a>',
-                f"## {idx}. {cat['label']}: {cat['title']}",
+                f"## {idx}. {cat['label']}: {cat['title']} ({count})",
                 "",
                 cat["description"],
                 "",
@@ -249,54 +327,61 @@ def build_readme() -> str:
         for ch in cat.get("challenges", []):
             out.append(f"- {ch}")
         out.append("")
+
         fig_path = ASSETS_DIR / f"taxonomy_{cat['id']}.jpg"
         if fig_path.exists():
-            out.append(f"![{cat['label']} Taxonomy](assets/taxonomy_{cat['id']}.jpg)")
+            out.append(f"[![{cat['label']} Taxonomy](assets/taxonomy_{cat['id']}.jpg)](docs/{cat['id']}.md)")
             out.append("")
 
-        for sub in cat["subcategories"]:
-            key = f"{cat['id']}/{sub['id']}"
-            entries = by_sub[key]
-            if not entries:
-                continue
-            out.extend(
-                [
-                    f'<a id="cat-{cat["id"]}-{sub["id"]}"></a>',
-                    f"### {sub['title']} ({len(entries)})",
-                    "",
-                ]
-            )
-            if cat["id"] == "infra":
-                out.extend(render_infra_table(entries, big_labels))
-            else:
-                out.extend(render_standard_table(entries, big_labels))
-            out.append("")
+        sub_items = [
+            f"[{sub['title']}](docs/{cat['id']}.md#{sub['id']}) ({len(by_sub[cat['id'] + '/' + sub['id']])})"
+            for sub in cat["subcategories"]
+            if by_sub[f"{cat['id']}/{sub['id']}"]
+        ]
+        out.append(f"**Full Table ({count} works)**: **[Open `docs/{cat['id']}.md` →](docs/{cat['id']}.md)**")
+        out.append("")
+        out.append("Subcategories: " + " · ".join(sub_items))
+        out.append("")
 
-    return "\n".join(out)
+    outputs: dict[Path, str] = {README_PATH: "\n".join(out)}
+
+    # 2. Build independent docs/<id>.md pages
+    for cat in categories:
+        doc_path = DOCS_DIR / f"{cat['id']}.md"
+        outputs[doc_path] = build_category_page(cat, categories, by_sub, by_big_ids, big_labels)
+
+    return outputs
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build README.md from data/papers.yaml")
+    parser = argparse.ArgumentParser(description="Build README.md and docs/*.md from data/papers.yaml")
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Exit with non-zero status if README.md is out of date.",
+        help="Exit with non-zero status if README.md or any docs/*.md file is out of date.",
     )
     args = parser.parse_args()
 
-    rendered = build_readme()
+    outputs = build_all()
     if args.check:
-        if not README_PATH.exists() or README_PATH.read_text(encoding="utf-8") != rendered:
+        stale = [
+            p for p, content in outputs.items()
+            if not p.exists() or p.read_text(encoding="utf-8") != content
+        ]
+        if stale:
             print(
-                "ERROR: README.md is out of date. Run `python3 scripts/build_readme.py`.",
+                f"ERROR: Out of date files: {', '.join(str(p.relative_to(ROOT)) for p in stale)}. "
+                "Run `python3 scripts/build_readme.py`.",
                 file=sys.stderr,
             )
             return 1
-        print("OK: README.md is up to date.")
+        print(f"OK: README.md and {len(outputs) - 1} docs/*.md pages are up to date.")
         return 0
 
-    README_PATH.write_text(rendered, encoding="utf-8")
-    print(f"Generated {README_PATH} successfully.")
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    for path, content in outputs.items():
+        path.write_text(content, encoding="utf-8")
+    print(f"Generated README.md and {len(outputs) - 1} category pages in {DOCS_DIR}/.")
     return 0
 
 

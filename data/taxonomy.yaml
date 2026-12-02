@@ -5,20 +5,6 @@ repo:
   github_slug: "zheng977/Awesome-AI-Social-Simulation"
 
 categories:
-  - id: "survey"
-    label: "Survey"
-    title: "Surveys, Positions & Methodology"
-    description: "Surveys, position papers, and methodological frameworks on LLMs, agent-based modeling (ABM), and computational social science."
-    challenges:
-      - "Bridging classic ABM calibration and operational validation standards with black-box LLM agents."
-      - "Defining clear boundaries between exploratory piloting and confirmatory causal inference with silicon samples."
-      - "Establishing standardized reporting checklists (behavioral variance, prompt sensitivity, model checkpoints) for reproducibility."
-    subcategories:
-      - id: "surveys-taxonomies"
-        title: "Surveys & Taxonomies"
-      - id: "positions-methodology"
-        title: "Positions & Methodological Frameworks"
-
   - id: "training"
     label: "Training"
     title: "Training, Behavioral Models & Persona Grounding"
@@ -30,10 +16,13 @@ categories:
     subcategories:
       - id: "foundation-models"
         title: "Behavioral Foundation Models"
+        highlights: ["OdysSim", "Centaur", "Cross-Centaur", "UserLM", "Be.FM"]
       - id: "rl-alignment"
         title: "RL, Distillation & Feedback Alignment"
+        highlights: ["Ditto (RLVF)", "DVR", "Turing-RL", "Sotopia-RL", "RLVER"]
       - id: "persona-state"
         title: "Persona Grounding & Cognitive-State Modeling"
+        highlights: ["HumanLM", "SPIN", "1,000 People", "Social World Models", "PsyMem"]
 
   - id: "infra"
     label: "Infra"
@@ -46,8 +35,10 @@ categories:
     subcategories:
       - id: "society-scale"
         title: "Society-Scale & Distributed Engines"
+        highlights: ["S²-MAS", "AgentSociety 2", "OASIS", "AgentTorch", "OpenCity"]
       - id: "interactive-sandboxes"
         title: "Interactive Sandboxes & Frameworks"
+        highlights: ["Concordia", "SOTOPIA", "Generative Agents", "TinyTroupe", "SimWorld"]
 
   - id: "dataset"
     label: "Dataset"
@@ -60,10 +51,13 @@ categories:
     subcategories:
       - id: "interaction-traces"
         title: "Real Human Interaction & Decision Traces"
+        highlights: ["Psych-101", "Cross-Psych-101", "OmniBehavior", "WildChat", "τ-USI"]
       - id: "survey-preference"
         title: "Survey, Value & Preference Corpora"
+        highlights: ["SocSci210", "SubPOP", "PRISM", "AlignX", "WorldValuesBench"]
       - id: "persona-roleplay"
         title: "Persona, Character & Roleplay Corpora"
+        highlights: ["PersonaHub (1B)", "SocioVerse (10M)", "CoSER", "BIG5-CHAT", "RoleBench"]
 
   - id: "evaluation"
     label: "Evaluation"
@@ -76,12 +70,16 @@ categories:
     subcategories:
       - id: "individual-user"
         title: "Individual & User-Simulator Realism"
+        highlights: ["MirrorBench", "SimulatorArena", "RealUserSim", "TwinVoice", "τ-bench"]
       - id: "population-distribution"
         title: "Population & Distributional Alignment"
+        highlights: ["SimBench", "HouseholdBench", "BehaviorBench", "SocioBench", "OpinionQA"]
       - id: "social-cognition-games"
         title: "Social Cognition, Theory of Mind & Strategic Games"
+        highlights: ["SOTOPIA-Eval", "FANToM", "ToMBench", "GTBench", "GLEE"]
       - id: "collective-dynamics"
         title: "Collective & Emergent Dynamics"
+        highlights: ["GovSim", "MultiAgentBench", "Shachi", "BenchForm", "SocCogEval"]
 
   - id: "domain"
     label: "Domain"
@@ -94,14 +92,19 @@ categories:
     subcategories:
       - id: "sociology"
         title: "Sociology & Social Networks"
+        highlights: ["HiSim", "Opinion Dynamics", "Emergent Conventions", "Moral Evolution", "Social Simulacra"]
       - id: "economics"
         title: "Economics & Markets"
+        highlights: ["Homo Silicus", "EconAgent", "TwinMarket", "CompeteAI", "AI Economist"]
       - id: "psychology"
         title: "Psychology & Cognitive Science"
+        highlights: ["Centaur", "PsychoBench", "Behavioral Turing Test", "CogBench", "Conformity"]
       - id: "politics-law"
         title: "Political Science, Governance & Law"
+        highlights: ["Cicero", "Habermas Machine", "ElectionSim", "AgentCourt", "Wargames"]
       - id: "edu-clinical-ux"
         title: "Education, Healthcare & UX"
+        highlights: ["StudentSim", "EduMirror", "PatientSim", "AgentClinic", "UXAgent"]
 
   - id: "failure"
     label: "Failure"
@@ -114,7 +117,26 @@ categories:
     subcategories:
       - id: "alignment-tax-sim2real"
         title: "Alignment Tax & Sim2Real Gap"
+        highlights: ["Psych-201", "τ-USI", "KNOWS/DOES Split", "Verbalized Sampling", "Sycophancy"]
       - id: "collapse-bias"
         title: "Distributional Collapse, Demographic & Cultural Biases"
+        highlights: ["Consensus Collapse", "Identity Flattening", "Questioning Surveys", "Bias Runs Deep"]
       - id: "robustness-validity"
         title: "Robustness, Causal Validity & Multi-Agent Pitfalls"
+        highlights: ["TRAILS", "Illusion of Intervention", "Analytic Flexibility", "ReliMap", "Replicate Independence"]
+
+  - id: "survey"
+    label: "Survey"
+    title: "Surveys, Positions & Methodology"
+    description: "Surveys, position papers, and methodological frameworks on LLMs, agent-based modeling (ABM), and computational social science."
+    challenges:
+      - "Bridging classic ABM calibration and operational validation standards with black-box LLM agents."
+      - "Defining clear boundaries between exploratory piloting and confirmatory causal inference with silicon samples."
+      - "Establishing standardized reporting checklists (behavioral variance, prompt sensitivity, model checkpoints) for reproducibility."
+    subcategories:
+      - id: "surveys-taxonomies"
+        title: "Surveys & Taxonomies"
+        highlights: ["Fluency Fallacy", "Individual to Society", "LLM-ABM Survey", "RPLA Survey", "Multi-Agent Survey"]
+      - id: "positions-methodology"
+        title: "Positions & Methodological Frameworks"
+        highlights: ["Require a Boundary", "Silicon Society Cookbook", "Statistical Calibration", "Silicon Sampling", "Turing Experiments"]

@@ -20,6 +20,7 @@ except ImportError as exc:
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 
 
@@ -191,13 +192,14 @@ def build_readme() -> str:
             "",
             f"{repo['subtitle']} ({len(papers)} unique works.)",
             "",
-            "Each paper is tagged with 1–3 contribution categories (`Survey`, `Training`, `Infra`, `Dataset`, `Evaluation`, `Domain`, `Failure`) based on its original abstract and indexed independently under every category it contributes to.",
+            "Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `Dataset`, `Evaluation`, `Domain`, `Failure`, `Survey`) based on its original paper and indexed independently under every category it contributes to.",
             "",
         ]
     )
 
     # Table of Contents
     out.extend(["## Contents", ""])
+    out.append(f"- [Chronological Index](#sec-by-year) ({len(papers)})")
     for idx, cat in enumerate(categories, start=1):
         count = len(by_big_ids[cat["id"]])
         out.append(f"- [{idx}. {cat['label']}: {cat['title']}](#cat-{cat['id']}) ({count})")
@@ -205,46 +207,9 @@ def build_readme() -> str:
             key = f"{cat['id']}/{sub['id']}"
             sub_count = len(by_sub[key])
             out.append(f"  - [{sub['title']}](#cat-{cat['id']}-{sub['id']}) ({sub_count})")
-    out.append(f"- [Chronological Index](#sec-by-year) ({len(papers)})")
     out.append("")
 
-    # Independent Category Indexes (Table Layout)
-    for idx, cat in enumerate(categories, start=1):
-        out.extend(
-            [
-                "---",
-                "",
-                f'<a id="cat-{cat["id"]}"></a>',
-                f"## {idx}. {cat['label']}: {cat['title']}",
-                "",
-                cat["description"],
-                "",
-                "**Key Challenges**",
-            ]
-        )
-        for ch in cat.get("challenges", []):
-            out.append(f"- {ch}")
-        out.append("")
-
-        for sub in cat["subcategories"]:
-            key = f"{cat['id']}/{sub['id']}"
-            entries = by_sub[key]
-            if not entries:
-                continue
-            out.extend(
-                [
-                    f'<a id="cat-{cat["id"]}-{sub["id"]}"></a>',
-                    f"### {sub['title']} ({len(entries)})",
-                    "",
-                ]
-            )
-            if cat["id"] == "infra":
-                out.extend(render_infra_table(entries, big_labels))
-            else:
-                out.extend(render_standard_table(entries, big_labels))
-            out.append("")
-
-    # Chronological Index (collapsible)
+    # Chronological Index (collapsible, placed at top for quick browsing)
     out.extend(
         [
             "---",
@@ -266,6 +231,46 @@ def build_readme() -> str:
             out.append(f"- `{it['date']}` [{it['title']}]({link}) ({it['venue']}) {tags}")
         out.append("")
     out.extend(["</details>", ""])
+
+    # Independent Category Indexes (Table Layout + Category Figure)
+    for idx, cat in enumerate(categories, start=1):
+        out.extend(
+            [
+                "---",
+                "",
+                f'<a id="cat-{cat["id"]}"></a>',
+                f"## {idx}. {cat['label']}: {cat['title']}",
+                "",
+                cat["description"],
+                "",
+                "**Key Challenges**",
+            ]
+        )
+        for ch in cat.get("challenges", []):
+            out.append(f"- {ch}")
+        out.append("")
+        fig_path = ASSETS_DIR / f"taxonomy_{cat['id']}.jpg"
+        if fig_path.exists():
+            out.append(f"![{cat['label']} Taxonomy](assets/taxonomy_{cat['id']}.jpg)")
+            out.append("")
+
+        for sub in cat["subcategories"]:
+            key = f"{cat['id']}/{sub['id']}"
+            entries = by_sub[key]
+            if not entries:
+                continue
+            out.extend(
+                [
+                    f'<a id="cat-{cat["id"]}-{sub["id"]}"></a>',
+                    f"### {sub['title']} ({len(entries)})",
+                    "",
+                ]
+            )
+            if cat["id"] == "infra":
+                out.extend(render_infra_table(entries, big_labels))
+            else:
+                out.extend(render_standard_table(entries, big_labels))
+            out.append("")
 
     return "\n".join(out)
 

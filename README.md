@@ -1,6 +1,6 @@
 # Awesome AI Social Simulation [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Project Page](https://img.shields.io/badge/Project_Page-Visit-0969da)](https://zheng977.github.io/social-simulation/)
 
-A curated, multi-label index of papers, open models, datasets, platforms, and benchmarks on AI social simulation. (189 unique works.)
+A curated, multi-label index of papers, open models, datasets, platforms, and benchmarks on AI social simulation. (190 unique works.)
 
 **Project Page**: [https://zheng977.github.io/social-simulation/](https://zheng977.github.io/social-simulation/)
 
@@ -8,11 +8,11 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
 
 ## Contents
 
-- [Chronological Index](#sec-by-year) (189)
-- [1. Training: Training, Behavioral Models & Persona Grounding](#cat-training) (44)
+- [Chronological Index](#sec-by-year) (190)
+- [1. Training: Training, Behavioral Models & Persona Grounding](#cat-training) (45)
   - [Behavioral Foundation Models](#cat-training-foundation-models) (18)
   - [RL, Distillation & Feedback Alignment](#cat-training-rl-alignment) (16)
-  - [Persona Grounding & Cognitive-State Modeling](#cat-training-persona-state) (13)
+  - [Persona Grounding & Cognitive-State Modeling](#cat-training-persona-state) (14)
 - [2. Infra: Simulation Engines, Platforms & Sandboxes](#cat-infra) (42)
   - [Society-Scale & Distributed Engines](#cat-infra-society-scale) (12)
   - [Interactive Sandboxes & Frameworks](#cat-infra-interactive-sandboxes) (30)
@@ -45,7 +45,7 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
 ## Chronological Index
 
 <details>
-<summary>Browse all 189 unique papers by year</summary>
+<summary>Browse all 190 unique papers by year</summary>
 
 #### 2026 (48)
 - `2026-11` [Social Interaction Breaks Replicate Independence in Controlled-Clone LLM Agents](https://arxiv.org/abs/2611.29581) (arXiv) `Failure` `Evaluation`
@@ -97,7 +97,7 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
 - `2025-05` [PsyMem: Fine-grained Psychological Alignment and Explicit Memory Control for Advanced Role-Playing LLMs](https://arxiv.org/abs/2505.12814) (TACL'26) `Training` `Dataset`
 - `2025-03` [AlignX: From 1,000,000 Users to Every User — Scaling Up Personalized Preference for User-Level Alignment](https://arxiv.org/abs/2503.15463) (ACL'26) `Dataset` `Training`
 
-#### 2025 (57)
+#### 2025 (58)
 - `2025-12` [TwinMarket: A Scalable Behavioral and Social Simulation for Financial Markets](https://arxiv.org/abs/2502.01506) (NeurIPS'25) `Domain`
 - `2025-12` [SimWorld: An Open-ended Realistic Simulator for Autonomous Agents in Physical and Social Worlds](https://arxiv.org/abs/2512.01078) (arXiv) `Infra`
 - `2025-12` [PatientSim: A Persona-Driven Simulator for Realistic Doctor-Patient Interactions](https://arxiv.org/abs/2505.17818) (NeurIPS'25 D&B Spotlight) `Domain` `Infra`
@@ -111,6 +111,7 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
 - `2025-10` [Distribution Shift Alignment Helps LLMs Simulate Survey Response Distributions](https://arxiv.org/abs/2510.21977) (arXiv) `Training` `Failure`
 - `2025-09` [The threat of analytic flexibility in using large language models to simulate human data](https://arxiv.org/abs/2509.13397) (arXiv) `Failure`
 - `2025-09` [Social World Models](https://arxiv.org/abs/2509.00559) (arXiv) `Training`
+- `2025-09` [Implicit Behavioral Alignment of Language Agents in High-Stakes Crowd Simulations](https://arxiv.org/abs/2509.16457) (EMNLP'25) `Training`
 - `2025-09` [Finetuning LLMs for Human Behavior Prediction in Social Science Experiments (Socrates & SocSci210)](https://arxiv.org/abs/2509.05830) (EMNLP'25) `Training` `Dataset`
 - `2025-08` [Sotopia-RL: Reward Design for Social Intelligence](https://arxiv.org/abs/2508.03905) (arXiv) `Training`
 - `2025-08` [On the conversational persuasiveness of GPT-4](https://doi.org/10.1038/s41562-025-02194-6) (Nature Human Behaviour'25) `Domain`
@@ -309,7 +310,7 @@ Open behavioral foundation models, RL/distillation methods, and persona or cogni
 | ![Science Advances'22](https://img.shields.io/badge/Science%20Advances'22-8A2BE2?style=flat-square) [![Stars](https://img.shields.io/github/stars/salesforce/ai-economist?style=social)](https://github.com/salesforce/ai-economist)<br/>**[The AI Economist: Taxation policy design via two-level deep multiagent reinforcement learning](https://arxiv.org/abs/2108.02755)**<br/><sub>Salesforce Research / Harvard</sub> | 1. **Framework**: Formulates taxation policy optimization as a two-level sequential mechanism design problem solved via deep multiagent reinforcement learning.<br/>2. **Analysis**: Identifies unstable co-adaptation in heterogeneous self-interested multiagent RL when a learning social planner dynamically alters agents' effective reward functions. | • Domain<br/>• Training | `2022-05` | [Paper](https://arxiv.org/abs/2108.02755) · [Code](https://github.com/salesforce/ai-economist) |
 
 <a id="cat-training-persona-state"></a>
-### Persona Grounding & Cognitive-State Modeling (13)
+### Persona Grounding & Cognitive-State Modeling (14)
 
 | Paper / Project | Key Contributions | Categories | Date | Resources |
 | :--- | :--- | :--- | :---: | :---: |
@@ -318,6 +319,7 @@ Open behavioral foundation models, RL/distillation methods, and persona or cogni
 | ![ICML'26](https://img.shields.io/badge/ICML'26-2ea44f?style=flat-square) [![Stars](https://img.shields.io/github/stars/CHATS-lab/verbalized-sampling?style=social)](https://github.com/CHATS-lab/verbalized-sampling)<br/>**[Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity](https://arxiv.org/abs/2510.01171)**<br/><sub>Northeastern / Stanford</sub> | 1. **Analysis**: Provides a theoretical framework identifying and verifying typicality bias in preference data as a key cause of alignment mode collapse.<br/>2. **Method**: Introduces Verbalized Sampling (VS), a training-free prompting method that elicits a distribution of responses alongside verbalized probabilities.<br/>3. **Finding**: Boosts creative-writing diversity 1.6–2.1x, raises human scores 25.7%, and recovers 66.8% of base diversity without sacrificing accuracy or safety. | • Failure<br/>• Training | `2026-07` | [Paper](https://arxiv.org/abs/2510.01171) · [Code](https://github.com/CHATS-lab/verbalized-sampling) |
 | ![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)<br/>**[HumanLM: Simulating Users with State Alignment Beats Response Imitation](https://arxiv.org/abs/2603.03303)**<br/><sub>Stanford</sub> | 1. **Method**: Introduces HumanLM, using GRPO with LLM-judged latent state alignment in reasoning traces instead of surface response imitation.<br/>2. **Benchmark**: Builds Humanual from six public corpora covering over 26k real users, 216k responses, and 66k topics.<br/>3. **Finding**: Outperforms prior baselines by 16.3% and wins 41.4% of real-time similarity comparisons across 111 human participants. | • Training<br/>• Evaluation | `2026-03` | [Paper](https://arxiv.org/abs/2603.03303) · [Project](https://humanlm.stanford.edu/) |
 | ![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square) [![Stars](https://img.shields.io/github/stars/XuhuiZhou/social-world-model?style=social)](https://github.com/XuhuiZhou/social-world-model)<br/>**[Social World Models](https://arxiv.org/abs/2509.00559)**<br/><sub>CMU</sub> | 1. **Method**: Uses automatically parsed S^3AP structured representations to boost third-person social reasoning, raising o1 ParaToMi accuracy to 94.3%.<br/>2. **Framework**: Induces interactive social world models from S^3AP to support first-person mentalizing and strategic decision-making in dialogue.<br/>3. **Finding**: Demonstrates on SOTOPIA that social world models yield more goal-oriented strategies with distinct gains across cooperative and competitive settings. | • Training | `2025-09` | [Paper](https://arxiv.org/abs/2509.00559) · [Code](https://github.com/XuhuiZhou/social-world-model) |
+| ![EMNLP'25](https://img.shields.io/badge/EMNLP'25-1f883d?style=flat-square) [![Stars](https://img.shields.io/github/stars/HATS-ICT/PersonaEvolve?style=social)](https://github.com/HATS-ICT/PersonaEvolve)<br/>**[Implicit Behavioral Alignment of Language Agents in High-Stakes Crowd Simulations](https://arxiv.org/abs/2509.16457)**<br/><sub>USC</sub> | 1. **Framework**: Proposes PEBA, framing the Behavior-Realism Gap between LLM agents and real people as distribution matching grounded in Lewin's behavior equation.<br/>2. **Method**: Introduces PersonaEvolve (PEvo), an LLM-based optimizer that iteratively rewrites agent personas until collective behavior matches expert expectations.<br/>3. **Finding**: Cuts distributional divergence by 84% on average versus no steering in an active shooter simulation, with refined personas transferring to related scenarios. | • Training | `2025-09` | [Paper](https://arxiv.org/abs/2509.16457) · [Code](https://github.com/HATS-ICT/PersonaEvolve) · [Project](https://hats-ict.github.io/peba-asi/) |
 | ![ICLR'25](https://img.shields.io/badge/ICLR'25-1f883d?style=flat-square) [![Stars](https://img.shields.io/github/stars/zfw1226/D2A?style=social)](https://github.com/zfw1226/D2A)<br/>**[Simulating Human-like Daily Activities with Desire-driven Autonomy](https://arxiv.org/abs/2412.06435)**<br/><sub>Peking University / BIGAI</sub> | 1. **Platform**: Builds a Concordia-based text daily activity simulator supporting diverse agent types across indoor, outdoor, single-agent, and multi-agent environments.<br/>2. **Framework**: Proposes Desire-driven Autonomy (D2A), prioritizing candidate daily activities by evaluating their alignment with human-like desire dimensions.<br/>3. **Finding**: Shows D2A outperforms ReAct, BabyAGI, and LLMob in naturalness, coherence, and plausibility under GPT-4o and human evaluations. | • Training<br/>• Domain | `2025-05` | [Paper](https://arxiv.org/abs/2412.06435) · [Code](https://github.com/zfw1226/D2A) |
 | ![TACL'26](https://img.shields.io/badge/TACL'26-2ea44f?style=flat-square)<br/>**[PsyMem: Fine-grained Psychological Alignment and Explicit Memory Control for Advanced Role-Playing LLMs](https://arxiv.org/abs/2505.12814)**<br/><sub>Communication University of China</sub> | 1. **Framework**: Introduces PsyMem, combining psychological evaluation of latent traits and explicit behavioral patterns with a graph-structured memory mechanism.<br/>2. **Dataset**: Extracts novel data for 5,414 characters, 38,962 conversations, and 536,636 utterances annotated with 26 quantitative psychological indicators. | • Training<br/>• Dataset | `2025-05` | [Paper](https://arxiv.org/abs/2505.12814) |
 | ![ACL'26](https://img.shields.io/badge/ACL'26-2ea44f?style=flat-square) [![Stars](https://img.shields.io/github/stars/JinaLeejnl/AlignX?style=social)](https://github.com/JinaLeejnl/AlignX)<br/>**[AlignX: From 1,000,000 Users to Every User — Scaling Up Personalized Preference for User-Level Alignment](https://arxiv.org/abs/2503.15463)**<br/><sub>Ant Research NLP</sub> | 1. **Dataset**: Introduces AlignX, a large-scale personalized alignment dataset containing over 1.3 million examples of distinct user preference patterns.<br/>2. **Model**: Proposes AlignXpert combining In-Context and Preference-Bridged Alignment, improving preference accuracy by 17.06% and 22.40% over baselines.<br/>3. **Analysis**: Demonstrates AlignXpert achieves 54% performance from two interactions and 10.38% better adaptation to opposing user preferences. | • Dataset<br/>• Training | `2025-03` | [Paper](https://arxiv.org/abs/2503.15463) · [Code](https://github.com/JinaLeejnl/AlignX) |

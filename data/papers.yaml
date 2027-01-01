@@ -947,6 +947,24 @@
   paper: "https://arxiv.org/abs/2509.05830"
   project: "https://stanfordhci.github.io/socrates/"
 
+- id: "personaevolve-2025"
+  title: "Implicit Behavioral Alignment of Language Agents in High-Stakes Crowd Simulations"
+  affiliation: "USC"
+  authors: "Yunzhe Wang, Gale M. Lucas, Burcin Becerik-Gerber, Volkan Ustun (USC)"
+  venue: "EMNLP'25"
+  year: 2025
+  date: "2025-09"
+  categories: ["training/persona-state"]
+  contributions:
+    - "**Framework**: Proposes PEBA, framing the Behavior-Realism Gap between LLM agents and real people as distribution matching grounded in Lewin's behavior equation."
+    - "**Method**: Introduces PersonaEvolve (PEvo), an LLM-based optimizer that iteratively rewrites agent personas until collective behavior matches expert expectations."
+    - "**Finding**: Cuts distributional divergence by 84% on average versus no steering in an active shooter simulation, with refined personas transferring to related scenarios."
+  takeaway: "Treats unrealistic crowd behavior in LLM agents as a distribution-matching problem and iteratively rewrites agent personas to match expert-set behavior distributions, cutting divergence by 84% on average versus no steering and improving 34% over explicit-instruction baselines in an active shooter simulation."
+  paper: "https://arxiv.org/abs/2509.16457"
+  code: "https://github.com/HATS-ICT/PersonaEvolve"
+  project: "https://hats-ict.github.io/peba-asi/"
+  github_repo: "HATS-ICT/PersonaEvolve"
+
 - id: "sotopia-rl-2025"
   title: "Sotopia-RL: Reward Design for Social Intelligence"
   affiliation: "UIUC / CMU"

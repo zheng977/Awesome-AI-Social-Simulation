@@ -3094,3 +3094,18 @@
   paper: "https://arxiv.org/abs/2108.02755"
   code: "https://github.com/salesforce/ai-economist"
   github_repo: "salesforce/ai-economist"
+
+- id: "cross-task-tom-2026"
+  title: "Cross-Task Dissociation in Frontier Vision-Language Model Theory of Mind"
+  affiliation: "University of Maryland"
+  authors: "Kejia Zhang, Youran Sun, Chugang Yi, Haizhao Yang"
+  venue: "arXiv"
+  year: 2026
+  date: "2026-07"
+  categories: ["evaluation/social-cognition-games"]
+  contributions:
+    - "**Benchmark**: Evaluates nine frontier vision-language models on the Keysar Director Task and the Frith-Happé animated triangles."
+    - "**Finding**: Without chain-of-thought reasoning, the models make egocentric errors on 78% of Director Task trials."
+    - "**Finding**: No model is closest to typical adults on both tasks."
+  takeaway: "Evaluates Theory of Mind (ToM) in frontier vision-language models with the Keysar Director Task and the Frith-Happé triangles; no model is close to typical humans on both tasks."
+  paper: "https://arxiv.org/abs/2608.00261"

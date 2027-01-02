@@ -1,6 +1,6 @@
 # Awesome AI Social Simulation [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Project Page](https://img.shields.io/badge/Project_Page-Visit-0969da)](https://zheng977.github.io/social-simulation/)
 
-A curated, multi-label index of papers, open models, datasets, platforms, and benchmarks on AI social simulation. (190 unique works.)
+A curated, multi-label index of papers, open models, datasets, platforms, and benchmarks on AI social simulation. (191 unique works.)
 
 **Project Page**: [https://zheng977.github.io/social-simulation/](https://zheng977.github.io/social-simulation/)
 
@@ -8,7 +8,7 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
 
 ## Contents
 
-- [Chronological Index](#sec-by-year) (190)
+- [Chronological Index](#sec-by-year) (191)
 - [1. Training: Training, Behavioral Models & Persona Grounding](#cat-training) (45)
   - [Behavioral Foundation Models](#cat-training-foundation-models) (18)
   - [RL, Distillation & Feedback Alignment](#cat-training-rl-alignment) (16)
@@ -20,10 +20,10 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
   - [Real Human Interaction & Decision Traces](#cat-dataset-interaction-traces) (10)
   - [Survey, Value & Preference Corpora](#cat-dataset-survey-preference) (10)
   - [Persona, Character & Roleplay Corpora](#cat-dataset-persona-roleplay) (14)
-- [4. Evaluation: Evaluation & Benchmarks](#cat-evaluation) (74)
+- [4. Evaluation: Evaluation & Benchmarks](#cat-evaluation) (75)
   - [Individual & User-Simulator Realism](#cat-evaluation-individual-user) (26)
   - [Population & Distributional Alignment](#cat-evaluation-population-distribution) (16)
-  - [Social Cognition, Theory of Mind & Strategic Games](#cat-evaluation-social-cognition-games) (24)
+  - [Social Cognition, Theory of Mind & Strategic Games](#cat-evaluation-social-cognition-games) (25)
   - [Collective & Emergent Dynamics](#cat-evaluation-collective-dynamics) (10)
 - [5. Domain: Domain Applications](#cat-domain) (68)
   - [Sociology & Social Networks](#cat-domain-sociology) (16)
@@ -45,9 +45,9 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
 ## Chronological Index
 
 <details>
-<summary>Browse all 190 unique papers by year</summary>
+<summary>Browse all 191 unique papers by year</summary>
 
-#### 2026 (48)
+#### 2026 (49)
 - `2026-11` [Social Interaction Breaks Replicate Independence in Controlled-Clone LLM Agents](https://arxiv.org/abs/2611.29581) (arXiv) `Failure` `Evaluation`
 - `2026-11` [Distributionally-Verifiable Rewards for Human-Behavior Simulation](https://arxiv.org/abs/2611.28048) (arXiv) `Training`
 - `2026-10` [S²-MAS: A Society-Scale Multi-Agent Simulation Framework with a 500-Million-Persona Resource](https://arxiv.org/abs/2610.27746) (arXiv) `Infra` `Dataset` `Domain`
@@ -69,6 +69,7 @@ Each paper is tagged with 1–3 contribution categories (`Training`, `Infra`, `D
 - `2026-08` [Large language models can predict the results of social science experiments](https://doi.org/10.1038/s41586-026-10742-x) (Nature'26) `Domain` `Evaluation`
 - `2026-07` [Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity](https://arxiv.org/abs/2510.01171) (ICML'26) `Failure` `Training`
 - `2026-07` [LLM-Based Social Simulations Require a Boundary](https://arxiv.org/abs/2506.19806) (ICML'26) `Survey` `Failure`
+- `2026-07` [Cross-Task Dissociation in Frontier Vision-Language Model Theory of Mind](https://arxiv.org/abs/2608.00261) (arXiv) `Evaluation`
 - `2026-07` [AgentSociety 2: An Integrated Research Environment for Executable Social Science](https://arxiv.org/abs/2607.11895) (arXiv) `Infra`
 - `2026-06` [OdysSim: Building Foundation Models for Human Behavior Simulation](https://arxiv.org/abs/2606.14199) (arXiv) `Training` `Dataset` `Evaluation`
 - `2026-06` [Learning User Simulators with Turing Rewards](https://arxiv.org/abs/2606.19336) (EMNLP'26) `Training`
@@ -532,10 +533,11 @@ Benchmarks, metrics, and evaluation protocols for individual realism, distributi
 | ![ICML'23](https://img.shields.io/badge/ICML'23-57606a?style=flat-square) [![Stars](https://img.shields.io/github/stars/GatiAher/Using-Large-Language-Models-to-Replicate-Human-Subject-Studies?style=social)](https://github.com/GatiAher/Using-Large-Language-Models-to-Replicate-Human-Subject-Studies)<br/>**[Using Large Language Models to Simulate Multiple Humans and Replicate Human Subject Studies](https://arxiv.org/abs/2208.10264)**<br/><sub>Olin College / Georgia Tech</sub> | 1. **Method**: Introduces Turing Experiments using zero-shot simulation prompts varying names and gender to reconstruct multiple simulated human-subject transcripts.<br/>2. **Framework**: Incorporates an outcome-blind prompt-tuning validation step to prevent p-hacking when evaluating faithful LM behavioral simulation versus systematic distortion. | • Survey<br/>• Evaluation<br/>• Domain | `2022-08` | [Paper](https://arxiv.org/abs/2208.10264) · [Code](https://github.com/GatiAher/Using-Large-Language-Models-to-Replicate-Human-Subject-Studies) |
 
 <a id="cat-evaluation-social-cognition-games"></a>
-### Social Cognition, Theory of Mind & Strategic Games (24)
+### Social Cognition, Theory of Mind & Strategic Games (25)
 
 | Paper / Project | Key Contributions | Categories | Date | Resources |
 | :--- | :--- | :--- | :---: | :---: |
+| ![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)<br/>**[Cross-Task Dissociation in Frontier Vision-Language Model Theory of Mind](https://arxiv.org/abs/2608.00261)**<br/><sub>University of Maryland</sub> | 1. **Benchmark**: Evaluates nine frontier vision-language models on the Keysar Director Task and the Frith-Happé animated triangles.<br/>2. **Finding**: Without chain-of-thought reasoning, the models make egocentric errors on 78% of Director Task trials.<br/>3. **Finding**: No model is closest to typical adults on both tasks. | • Evaluation | `2026-07` | [Paper](https://arxiv.org/abs/2608.00261) |
 | ![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)<br/>**[BehaviorBench: Benchmarking Foundation Models for Behavioral Science Tasks](https://arxiv.org/abs/2606.24162)**<br/><sub>UMich / Stanford</sub> | 1. **Benchmark**: Introduces BehaviorBench, evaluating 12 behavioral science tasks across four capabilities at both individual and population-distributional levels.<br/>2. **Finding**: Benchmarks 20 models, finding general-purpose LLMs underestimate response diversity relative to behavior foundation models despite accurate population means.<br/>3. **Analysis**: Demonstrates that fine-tuning LLMs on diverse behavioral data can simultaneously improve both individual-level accuracy and distributional alignment. | • Evaluation | `2026-06` | [Paper](https://arxiv.org/abs/2606.24162) · [Project](https://umich-foreseer.github.io/behaviorbench/) |
 | ![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)<br/>**[Social-R1: Towards Human-like Social Reasoning in LLMs](https://arxiv.org/abs/2603.09249)**<br/><sub>CUHK / Microsoft Research</sub> | 1. **Benchmark**: Introduces ToMBench-Hard, a challenging social reasoning benchmark exposing shortcut learning in LLMs and requiring genuine cognitive engagement.<br/>2. **Framework**: Proposes Social-R1, an RL method using structure, content, and length rewards grounded in Social Information Processing theory.<br/>3. **Finding**: Demonstrates trajectory-level alignment enables small models to match larger models across eight in-domain and out-of-domain social reasoning evaluations. | • Training<br/>• Evaluation | `2026-03` | [Paper](https://arxiv.org/abs/2603.09249) |
 | ![Nature Human Behaviour'25](https://img.shields.io/badge/Nature%20Human%20Behaviour'25-8A2BE2?style=flat-square)<br/>**[Playing repeated games with large language models](https://arxiv.org/abs/2305.16867)**<br/><sub>University of Tübingen / Helmholtz</sub> | 1. **Analysis**: Evaluates LLM behavioral patterns in finitely repeated 2x2 games against other LLMs, simple strategies, and human players.<br/>2. **Finding**: Shows LLMs excel in self-interested Prisoner's Dilemma games while consistently underperforming in games requiring inter-agent coordination.<br/>3. **Finding**: Reveals GPT-4 acts unforgivingly in canonical Prisoner's Dilemma, retaliating repeatedly even after experiencing just a single defection. | • Domain<br/>• Evaluation | `2025-07` | [Paper](https://arxiv.org/abs/2305.16867) |
